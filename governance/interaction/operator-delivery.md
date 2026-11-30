@@ -27,6 +27,14 @@
 
 普通运营入口及运行示例见 [首次使用](../../guides/getting-started.md)。三种脚本入口只做严格输入检查与原有计算器复算，仍需专业 Skill 完成未覆盖的证据判断和业务审批。
 
+## 执行分层：轻量交互 / 批量校准 / 正式审计
+
+为降低日常交互延迟与上下文开销，同时守住正式决策与批量校准的质量下限，全库运行分为三档（均不得虚构缺失值或突破 `external_write=false`）：
+
+1. **轻量交互（`FAST_CARD`）**：面向单点答疑、快速初筛和创意探索。只加载问题直接命中的单个 `SKILL.md` 及对应计算脚本，首屏交付结论、关键理由、限制、下一步和停止条件，不机械触发全链路重型校验。
+2. **批量校准（`BATCH_CALIBRATION`）**：面向十万至百万级订单、库存、广告日志流调参回放。使用流式聚合与向量化/启发式求解内核（如 `scripts/batch_calibration_engine.py`、`governance/erdg/scripts/aggregate_cash_events.py`、`category-investment-decision/scripts/portfolio_selector.py` 及 `evaluate_professional_domains.py` 离线合规矩阵），并抽取代表性边界样本回送 ERDG 合同验证。
+3. **正式审计（`FULL_AUDIT`）**：面向投委会尽调、不可逆采购/合规放行及跨域协同姿态合成。执行全部专业 `references`、`validate_decision_contract.py`、`validate_domain_quality.py` 与完整 `ERDG` 门禁。
+
 ## 报告检查的职责
 
 `scripts/evaluate_report_quality.py` 只评价格式和语义完整度；`scripts/validate_report_contracts.py` 负责登记表中所有报告类型的共同交付字段、专业 Golden 深度、结构化报告边界和基础能力覆盖。`PASS`、100 分、篇幅或关键词仍不得被写成真实效果、生产资格或法律/税务意见。正式专业结论仍需域专属证据绑定、数值复算与决策校验；真实效果、独立盲评与 L4 另行取证。缺少这些证据时直说未验证。

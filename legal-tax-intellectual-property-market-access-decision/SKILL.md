@@ -59,6 +59,7 @@ D05 只拥有市场准入 Gate、动作上限、Claim 使用边界、专业复�
 - 涉及输入、证据、动态规则或专业意见时读取 `references/input-evidence-dynamic-professional.md`，并使用 `scripts/validate_input_evidence.py`。
 - 接受独立专业复核前使用 `schemas/qualified-professional-signoff.schema.json` 与 `scripts/validate_professional_signoff.py`；模板或未签署记录必须阻断。
 - 涉及分类、认证、测试、标签或 Claim 时读取 `references/classification-certification-claims.md`。
+- 需要离线批量筛查国家×属性准入认证与高危宣称时，读取 `references/market-access-baseline-matrix.json` 并调用 `scripts/evaluate_professional_domains.py` 的 `screen_compliance_matrix`（只作筛查门，不替代专业意见）。
 - 涉及 IP、税务海关或平台准入时读取 `references/ip-tax-customs-platform.md`。
 - 使用 `scripts/evaluate_professional_domains.py` 计算覆盖和升级路由；不得把其结果表述为专业意见。
 - 形成 Gate、处理新证据或事故时读取 `references/gates-continuity-incident-recovery.md`，并使用 `scripts/decision_engine.py`。

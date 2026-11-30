@@ -26,10 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERSION_RE = re.compile(r"^运行时版本：`([A-Z][A-Z0-9-]*-\d{4}\.\d{2})`。$", re.MULTILINE)
 LINK_RE = re.compile(r"\[[^]]+\]\(([^)]+)\)")
-# Shared foundations are governed by their own registry and release gate; they
-# must not be mistaken for D01-D14 business domains or forced through ERDG
-# business-decision adapters.
-NON_DOMAIN_UTILITY_SKILLS = {"article-draft-publisher", "authored-voice", "experiment-causal-assessment"}
+# Standalone shared foundation (F01) is governed by its own registry and release gate;
+# it does not use an ERDG business-decision adapter. F02 (LCCA) carries an ERDG adapter.
+NON_DOMAIN_UTILITY_SKILLS = {"experiment-causal-assessment"}
 
 
 def validate_skill(skill_dir: Path) -> list[str]:
@@ -595,7 +594,8 @@ def main() -> int:
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
-    print(f"Repository validation passed for {len(skill_dirs)} skills.")
+    standalone = len(NON_DOMAIN_UTILITY_SKILLS)
+    print(f"Repository validation passed for {len(skill_dirs)} ERDG-bound skills (14 domains + F02) and {standalone} standalone foundation (F01).")
     return 0
 
 

@@ -32,13 +32,31 @@ def fit(p):
         if best is None or rmse<best[0]: best=candidate
     rmse,d,h,s,model,feature,pred=best
     baseline_rmse=math.sqrt(sum((x-mean(outcome[:-holdout]))**2 for x in outcome[-holdout:])/holdout)
-    return {"method":"adstock_hill_time_holdout","decay":d,"half_saturation":h,"hill_slope":s,
+    result={"method":"adstock_hill_time_holdout","decay":d,"half_saturation":h,"hill_slope":s,
             "coefficient":model["slope"],"intercept":model["intercept"],"training_r_squared":model["r_squared"],
             "holdout_rmse":rmse,"holdout_baseline_rmse":baseline_rmse,
             "holdout_improvement":1-rmse/baseline_rmse if baseline_rmse else None,
             "identified":model["slope"]>0 and rmse<baseline_rmse,
             "response_index":feature,"holdout_predictions":pred,
             "action_limit":"directional budget-response evidence only; not causal MMM without controls, calibration and residual diagnostics"}
+    if "organic_outcome" in p:
+        organic=numbers(p.get("organic_outcome"),"organic_outcome",10)
+        if len(organic)!=len(spend): raise ValueError("spend and organic_outcome must align")
+        lag=int(p.get("flywheel_lag",1))
+        if lag<1 or len(feature)-lag<4: raise ValueError("insufficient periods for organic flywheel lag")
+        fly=ols(feature[:-lag],organic[lag:],"organic_flywheel")
+        tacos_early=sum(spend[:len(spend)//2])/max(sum(outcome[:len(outcome)//2])+sum(organic[:len(organic)//2]),1e-9)
+        tacos_late=sum(spend[len(spend)//2:])/max(sum(outcome[len(outcome)//2:])+sum(organic[len(organic)//2:]),1e-9)
+        result["flywheel_diagnostics"]={
+            "lag_periods":lag,
+            "organic_flywheel_slope":fly["slope"],
+            "organic_flywheel_r_squared":fly["r_squared"],
+            "tacos_early":round(tacos_early,6),
+            "tacos_late":round(tacos_late,6),
+            "flywheel_status":"directional_flywheel_signal" if fly["slope"]>0 and tacos_late<=tacos_early else "pure_paid_dependency",
+            "causal_claim_allowed":False,
+        }
+    return result
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--input",type=Path,required=True); ap.add_argument("--output",type=Path,required=True); a=ap.parse_args()
     try: result=fit(json.loads(a.input.read_text()))

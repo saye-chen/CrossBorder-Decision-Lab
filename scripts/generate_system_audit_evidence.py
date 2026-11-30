@@ -232,6 +232,18 @@ def main() -> int:
     impact = change_impact(changed_paths())
     checks = [
         execute_check("diff-check", ["git", "diff", "--check"], logs),
+        execute_check("domain-architecture", [sys.executable, "scripts/validate_domain_architecture.py"], logs),
+        execute_check("system-release", [sys.executable, "scripts/validate_system_release.py"], logs),
+        execute_check("domain-maturity", [sys.executable, "scripts/validate_domain_maturity.py"], logs),
+        execute_check("repo-structure", [sys.executable, "scripts/validate_repo.py"], logs),
+        execute_check("erdg-contracts", [sys.executable, "governance/erdg/tests/test_erdg.py"], logs),
+        execute_check("report-contracts", [sys.executable, "scripts/validate_report_contracts.py"], logs),
+        execute_check("release-integrity", [sys.executable, "scripts/validate_release_integrity.py"], logs),
+        execute_check("f01-release", [sys.executable, "scripts/validate_f01_release.py", "--require-l3"], logs),
+        execute_check("f02-release", [sys.executable, "scripts/validate_f02_release.py", "--require-l3"], logs),
+        execute_check("cross-skill-integration", [sys.executable, "scripts/test_cross_skill_integration.py"], logs),
+        execute_check("joint-cross-domain", [sys.executable, "scripts/test_joint_cross_domain_pipeline.py"], logs),
+        execute_check("professional-depth", [sys.executable, "scripts/test_professional_depth.py"], logs),
         execute_check(
             "release-compliance",
             [sys.executable, "scripts/validate_release_compliance.py"],
@@ -248,6 +260,20 @@ def main() -> int:
             logs,
         ),
     ]
+    compliance_policy = json.loads((ROOT / "governance/release-compliance-policy.json").read_text(encoding="utf-8"))
+    l4_registry = json.loads((ROOT / "governance/l4-external-assurance-registry.json").read_text(encoding="utf-8"))
+    external_reviews = {
+        "l3_independent_expert": {"status": "pending", "reviewer_id": "", "platform_method_evidence_verified": False},
+        "license_privacy_owner": {
+            "owner_review_status": compliance_policy.get("data_privacy", {}).get("owner_review_status", "controlled_external_gate"),
+            "owner_id": "",
+        },
+        "l4_assurance": {
+            "system_status": l4_registry.get("system_status", "separate_not_passed"),
+            "all_current_domains_passed": all(d.get("status") == "passed" for d in l4_registry.get("domains", [])),
+            "minimum_authorized_replays_per_domain": l4_registry.get("minimum_authorized_replays_per_domain", 3),
+        },
+    }
     evidence = {
         "audit_id": f"CBDS-AUDIT-{timestamp}",
         "audit_standard_version": "CBDS-AUDIT-2026.07-v1",
@@ -263,6 +289,7 @@ def main() -> int:
         "security_release_scan": security,
         "change_impact": impact,
         "checks": checks,
+        "external_reviews": external_reviews,
         "maturity_boundary": "controlled pilot until authorized real L4 replay and independent review",
         "verdict": audit_verdict(
             checks, security["status"], impact["status"], snapshot["workspace_clean"]

@@ -222,6 +222,128 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(data["excluded_redline"][0]["id"], "E")
         self.assertLessEqual(data["total_investment"], 45000)
 
+    def test_preserves_low_score_budget_enabling_candidates_beyond_60_cap(self):
+        # Regression: 250 high-score expensive candidates (investment=40000) + 2 low-score cheap candidates (investment=5000).
+        # With budget=45000 and desired_items=2, a 2-item combo [HIGH, CHEAP] is feasible (40000+5000=45000).
+        candidates = [
+            {
+                "id": f"HIGH-{i:03d}",
+                "name": f"Expensive {i}",
+                "score": 95 - (i % 5),
+                "confidence": "high",
+                "investment": 40000,
+                "operational_load": 2,
+                "category": f"cat-{i % 4}",
+                "platform": "amazon",
+                "supplier": f"S-{i % 5}",
+                "redline": False,
+            }
+            for i in range(250)
+        ] + [
+            {
+                "id": "LOW-CHEAP-1",
+                "name": "Cheap Filler 1",
+                "score": 35,
+                "confidence": "medium",
+                "investment": 5000,
+                "operational_load": 1,
+                "category": "cat-filler-1",
+                "platform": "tiktok",
+                "supplier": "S-FILLER-1",
+                "redline": False,
+            },
+            {
+                "id": "LOW-CHEAP-2",
+                "name": "Cheap Filler 2",
+                "score": 30,
+                "confidence": "medium",
+                "investment": 4000,
+                "operational_load": 1,
+                "category": "cat-filler-2",
+                "platform": "tiktok",
+                "supplier": "S-FILLER-2",
+                "redline": False,
+            },
+        ]
+        payload = {
+            "constraints": {"desired_items": 2, "budget": 45000, "max_operational_load": 10},
+            "candidates": candidates,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "input.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            result = run_script("portfolio_selector.py", path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["selected_count"], 2)
+        self.assertTrue(data["exact_count_feasible"])
+        self.assertLessEqual(data["total_investment"], 45000)
+        self.assertIn("LOW-CHEAP-1", {item["id"] for item in data["selected"]})
+
+        # Second counterexample: budget=10000 forces picking BOTH cheap items instead of falling back to 1.
+        payload["constraints"]["budget"] = 10000
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "input2.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            result2 = run_script("portfolio_selector.py", path)
+        self.assertEqual(result2.returncode, 0, result2.stderr)
+        data2 = json.loads(result2.stdout)
+        self.assertEqual(data2["selected_count"], 2)
+        self.assertEqual({item["id"] for item in data2["selected"]}, {"LOW-CHEAP-1", "LOW-CHEAP-2"})
+
+    def test_321_candidate_tight_multi_constraint_finds_full_4_item_feasible_portfolio(self):
+        # Adversarial 321-candidate case where 317 high-score candidates share saturated buckets/loads,
+        # while 4 valid items satisfy desired_items=4 under budget=40000 and max_per_category=max_per_platform=1.
+        candidates = [
+            {
+                "id": f"TRAP-{i:03d}",
+                "name": f"Trap {i}",
+                "score": 96 - (i % 10),
+                "confidence": "high",
+                "investment": 12000,
+                "operational_load": 3,
+                "category": "trap-cat",
+                "platform": "amazon",
+                "supplier": "S-TRAP",
+                "redline": False,
+            }
+            for i in range(317)
+        ] + [
+            {
+                "id": f"VALID-{j}",
+                "name": f"Valid {j}",
+                "score": 45 + j,
+                "confidence": "medium",
+                "investment": 9500,
+                "operational_load": 2,
+                "category": f"cat-{j}",
+                "platform": f"plat-{j}",
+                "supplier": f"S-{j}",
+                "redline": False,
+            }
+            for j in range(4)
+        ]
+        payload = {
+            "constraints": {
+                "desired_items": 4,
+                "budget": 40000,
+                "max_operational_load": 9,
+                "max_per_category": 1,
+                "max_per_platform": 1,
+                "max_per_supplier": 1,
+            },
+            "candidates": candidates,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "input_321.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            result = run_script("portfolio_selector.py", path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["selected_count"], 4)
+        self.assertTrue(data["exact_count_feasible"])
+        self.assertLessEqual(data["total_investment"], 40000)
+
 
 class WorkspaceTests(unittest.TestCase):
     def test_marked_create_and_cleanup(self):

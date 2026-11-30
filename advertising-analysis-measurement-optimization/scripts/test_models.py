@@ -41,6 +41,22 @@ class Models(unittest.TestCase):
         self.assertEqual(d["allocations"][1]["allocated"],0)
         self.assertEqual(d["rejected"][0]["reason"],"non_positive_risk_adjusted_marginal")
 
+    def test_budget_rejects_negative_marginal_before_min_budget_deduction(self):
+        d = run(
+            "allocate_budget.py",
+            {
+                "budget": 100,
+                "candidates": [
+                    {"id": "A", "step": 10, "min_budget": 0, "max_budget": 100, "marginal_contribution_per_currency": 0.3},
+                    {"id": "B", "step": 10, "min_budget": 50, "max_budget": 100, "marginal_contribution_per_currency": -0.1},
+                ],
+            },
+        )
+        by_id = {row["id"]: row for row in d["allocations"]}
+        self.assertEqual(by_id["A"]["allocated"], 100)
+        self.assertEqual(by_id["B"]["allocated"], 0)
+        self.assertEqual(d["unallocated"], 0)
+
     def test_budget_rejects_infeasible_minimums(self):
         with self.assertRaises(AssertionError):
             run("allocate_budget.py",{"budget":100,"candidates":[{"id":"a","step":100,"min_budget":200,"max_budget":300,"marginal_contribution_per_currency":.2}]})

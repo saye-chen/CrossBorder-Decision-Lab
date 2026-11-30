@@ -42,6 +42,18 @@ def calculate(d):
         v=finite(d["view_to_click_rate"],"view_to_click_rate")
         if not 0 <= v <= 1: raise ValueError("invalid view_to_click_rate")
         out["break_even_cpv"]=round(v*cvr*aov*margin,6)
+    if "learning_conversion_floor" in d or "observed_weekly_conversions" in d:
+        floor=nonnegative(d.get("learning_conversion_floor",50),"learning_conversion_floor")
+        observed=nonnegative(d.get("observed_weekly_conversions",0),"observed_weekly_conversions")
+        if floor <= 0: raise ValueError("learning_conversion_floor must be positive")
+        ratio=observed/floor
+        out["automation_learning_guard"]={
+            "learning_conversion_floor":floor,
+            "observed_weekly_conversions":observed,
+            "sufficiency_ratio":round(ratio,6),
+            "learning_status":"learning_sufficient" if ratio>=1.0 else "learning_starved",
+            "action_limit":None if ratio>=1.0 else "Do not scale automated campaign or rely on steady-state CPC/CVR before reaching learning conversion floor",
+        }
     out["status"]="positive" if contribution>0 else "break_even" if contribution==0 else "negative"
     return out
 

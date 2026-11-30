@@ -1,14 +1,14 @@
 {
   "contract": "CBDS-KNOWLEDGE-QUALITY-2026.07",
-  "as_of": "2026-08-11",
+  "as_of": "2026-11-30",
   "dynamic_facts": [
     {
       "fact_id": "PK-AMAZON-GENERATIVE-DISCOVERY-2026-08",
       "owner_domain": "D08",
       "scope": {"platform": "Amazon", "country": "unspecified", "surface": "generative_discovery"},
       "source_refs": ["governance/platform-knowledge/cards/plco-amazon-generative-discovery.json"],
-      "reviewed_at": "2026-08-07",
-      "expires_at": "2026-11-07",
+      "reviewed_at": "2026-11-30",
+      "expires_at": "2027-02-28",
       "status": "active",
       "allowed_uses": ["diagnostic", "experiment"],
       "invalidation_conditions": ["source contradiction", "card expiry", "repeated experiment harm"]
@@ -18,8 +18,8 @@
       "owner_domain": "D09",
       "scope": {"platform": "Amazon", "country": "unspecified", "surface": "paid_organic_discovery_measurement"},
       "source_refs": ["governance/platform-knowledge/cards/aamo-amazon-ai-discovery-measurement.json"],
-      "reviewed_at": "2026-08-07",
-      "expires_at": "2026-11-07",
+      "reviewed_at": "2026-11-30",
+      "expires_at": "2027-02-28",
       "status": "active",
       "allowed_uses": ["diagnostic", "hypothesis", "experiment", "monitoring", "routing"],
       "invalidation_conditions": ["official measurement contract changes", "surface taxonomy changes", "card expiry", "exposure cannot be identified"]
@@ -29,8 +29,8 @@
       "owner_domain": "D07",
       "scope": {"platform": "Amazon", "country": "unspecified", "surface": "inventory_demand_sensing"},
       "source_refs": ["governance/platform-knowledge/cards/lifd-amazon-demand-signal-isolation.json"],
-      "reviewed_at": "2026-08-07",
-      "expires_at": "2026-11-07",
+      "reviewed_at": "2026-11-30",
+      "expires_at": "2027-02-28",
       "status": "active",
       "allowed_uses": ["hypothesis", "monitoring", "routing"],
       "invalidation_conditions": ["authorized sales data disproves scenario", "surface taxonomy changes", "card expiry", "supply regime changes"]

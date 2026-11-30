@@ -30,13 +30,74 @@
         "properties": {
           "fee_id": {"type": "string", "minLength": 1},
           "type": {"enum": ["amount", "rate", "fixed_plus_rate"]},
-          "basis": {"enum": ["gross_revenue", "tax_exclusive_revenue", "recognized_net_revenue"]},
+          "basis": {
+            "enum": [
+              "gross_revenue",
+              "tax_exclusive_revenue",
+              "recognized_net_revenue",
+              "tax_inclusive_buyer_pay",
+              "item_plus_shipping",
+              "subsidy_adjusted"
+            ]
+          },
           "fixed": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
           "rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
           "minimum": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
-          "maximum": {"type": ["string", "null"], "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+          "maximum": {"type": ["string", "null"], "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+          "refund_fee_retention_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
+          "refund_fee_retention_cap": {"type": ["string", "null"], "pattern": "^[0-9]+(\\.[0-9]+)?$"}
         },
         "additionalProperties": false
+      }
+    },
+    "shipping_revenue_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+    "platform_subsidy_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+    "tax_stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "import_duty_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
+        "customs_valuation_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "import_duty_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "marketplace_facilitator_tax_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
+        "seller_remitted_vat_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
+        "input_vat_credit_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "tax_refund_recovery_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"}
+      }
+    },
+    "inventory_fee_schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["days_of_supply"],
+      "properties": {
+        "days_of_supply": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "low_inventory_tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_days_inclusive", "fee_per_unit"],
+            "properties": {
+              "max_days_inclusive": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+              "fee_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+            }
+          }
+        },
+        "aged_storage_tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min_days_inclusive", "fee_per_unit"],
+            "properties": {
+              "min_days_inclusive": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+              "fee_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+            }
+          }
+        },
+        "high_return_threshold_rate": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},
+        "return_processing_fee_per_unit": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+        "return_fee_mode": {"enum": ["excess_over_threshold", "full_returned_units"]}
       }
     },
     "target_profit_margin": {"type": "string", "pattern": "^(0(\\.[0-9]+)?|1(\\.0+)?)$"},

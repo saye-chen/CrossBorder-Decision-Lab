@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "matrix_id": "LTMA-BASELINE-MATRIX-2026-11",
+  "owner_domain": "D05",
+  "professional_opinion": false,
+  "valid_from": "2026-11-30",
+  "reviewed_at": "2026-11-30",
+  "expires_at": "2027-05-30",
+  "attribute_rules": [
+    {
+      "rule_id": "ATTR-LITHIUM-BATTERY",
+      "attribute": "lithium_battery",
+      "jurisdictions": ["US", "EU", "UK", "JP", "CA", "SEA", "MX", "BR"],
+      "required_certifications": ["UN38.3", "MSDS", "1.2m_drop_test"],
+      "hazmat_flag": true,
+      "review_trigger": "hazmat_and_airline_carrier_qualification"
+    },
+    {
+      "rule_id": "ATTR-WIRELESS-US",
+      "attribute": "wireless_rf",
+      "jurisdictions": ["US"],
+      "required_certifications": ["FCC_ID_or_SDoC"],
+      "hazmat_flag": false,
+      "review_trigger": "rf_module_equipment_authorization"
+    },
+    {
+      "rule_id": "ATTR-WIRELESS-EU-UK",
+      "attribute": "wireless_rf",
+      "jurisdictions": ["EU", "UK"],
+      "required_certifications": ["CE_RED_or_UKCA_Radio"],
+      "hazmat_flag": false,
+      "review_trigger": "radio_equipment_directive_compliance"
+    },
+    {
+      "rule_id": "ATTR-WIRELESS-JP",
+      "attribute": "wireless_rf",
+      "jurisdictions": ["JP"],
+      "required_certifications": ["TELEC_GITEKI"],
+      "hazmat_flag": false,
+      "review_trigger": "japan_radio_law_certification"
+    },
+    {
+      "rule_id": "ATTR-WIRELESS-LATAM",
+      "attribute": "wireless_rf",
+      "jurisdictions": ["BR", "MX"],
+      "required_certifications": ["ANATEL_or_NOM_IFETEL"],
+      "hazmat_flag": false,
+      "review_trigger": "local_telecom_homologation"
+    },
+    {
+      "rule_id": "ATTR-FOOD-CONTACT-US",
+      "attribute": "food_contact",
+      "jurisdictions": ["US"],
+      "required_certifications": ["FDA_21CFR_Food_Contact_Test"],
+      "hazmat_flag": false,
+      "review_trigger": "food_contact_migration_testing"
+    },
+    {
+      "rule_id": "ATTR-FOOD-CONTACT-EU",
+      "attribute": "food_contact",
+      "jurisdictions": ["EU", "UK"],
+      "required_certifications": ["LFGB_or_EC1935_2004"],
+      "hazmat_flag": false,
+      "review_trigger": "food_contact_material_compliance"
+    },
+    {
+      "rule_id": "ATTR-CHILDREN-US",
+      "attribute": "children_toy",
+      "jurisdictions": ["US"],
+      "required_certifications": ["CPC", "ASTM_F963", "CPSIA_Tracking_Label"],
+      "hazmat_flag": false,
+      "review_trigger": "children_product_cpsc_lab_test"
+    },
+    {
+      "rule_id": "ATTR-CHILDREN-EU",
+      "attribute": "children_toy",
+      "jurisdictions": ["EU", "UK"],
+      "required_certifications": ["EN71_1_2_3", "CE_GPSR_EU_RP"],
+      "hazmat_flag": false,
+      "review_trigger": "toy_safety_directive_compliance"
+    },
+    {
+      "rule_id": "ATTR-AC-MAINS-US",
+      "attribute": "plugged_ac_mains",
+      "jurisdictions": ["US", "CA"],
+      "required_certifications": ["UL_or_ETL_NRTL"],
+      "hazmat_flag": false,
+      "review_trigger": "high_voltage_electrical_safety"
+    },
+    {
+      "rule_id": "ATTR-AC-MAINS-JP",
+      "attribute": "plugged_ac_mains",
+      "jurisdictions": ["JP"],
+      "required_certifications": ["PSE_Diamond_or_Circle"],
+      "hazmat_flag": false,
+      "review_trigger": "denan_electrical_appliance_approval"
+    },
+    {
+      "rule_id": "ATTR-COSMETICS-US",
+      "attribute": "cosmetics_topical",
+      "jurisdictions": ["US"],
+      "required_certifications": ["FDA_MoCRA_Facility_Listing", "INCI_Labeling"],
+      "hazmat_flag": false,
+      "review_trigger": "mocra_and_drug_vs_cosmetic_claim_check"
+    },
+    {
+      "rule_id": "ATTR-EU-GENERAL-GPSR-EPR",
+      "attribute": "general_consumer_goods",
+      "jurisdictions": ["EU"],
+      "required_certifications": ["EU_Responsible_Person_GPSR", "EPR_Packaging_WEEE_Battery"],
+      "hazmat_flag": false,
+      "review_trigger": "eu_gpsr_and_epr_registration"
+    }
+  ],
+  "prohibited_claim_keywords": [
+    {"keyword": "cures", "risk_tag": "medical", "severity": "redline"},
+    {"keyword": "treats", "risk_tag": "medical", "severity": "redline"},
+    {"keyword": "prevents disease", "risk_tag": "medical", "severity": "redline"},
+    {"keyword": "fda approved", "risk_tag": "regulatory_misrepresentation", "severity": "redline"},
+    {"keyword": "clinically proven", "risk_tag": "health", "severity": "review_required"},
+    {"keyword": "antibacterial", "risk_tag": "pesticide_biocide", "severity": "redline"},
+    {"keyword": "100% safe", "risk_tag": "absolute", "severity": "review_required"},
+    {"keyword": "zero side effects", "risk_tag": "absolute", "severity": "redline"}
+  ]
+}
