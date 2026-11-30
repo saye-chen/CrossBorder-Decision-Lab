@@ -8,7 +8,7 @@ import importlib.util
 import json
 import pathlib
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from jsonschema import Draft202012Validator
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -68,7 +68,9 @@ class InteractionPlatformConnectorTests(unittest.TestCase):
     def test_06_current_cards_pass_and_expired_cards_fail(self):
         for path in (ROOT / "governance/platform-knowledge/cards").glob("*.json"):
             card = json.loads(path.read_text()); self.assertEqual(self.cards.validate(card, datetime(2026, 8, 7).date()), [], path)
-            self.assertIn("card is expired", self.cards.validate(card, datetime(2027, 1, 1).date()))
+            expires_at = datetime.fromisoformat(card["expires_at"]).date()
+            self.assertNotIn("card is expired", self.cards.validate(card, expires_at), path)
+            self.assertIn("card is expired", self.cards.validate(card, expires_at + timedelta(days=1)), path)
 
     def test_07_inferred_card_cannot_become_score_or_write_rule(self):
         path = ROOT / "governance/platform-knowledge/cards/plco-amazon-generative-discovery.json"; card = json.loads(path.read_text())
