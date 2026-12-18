@@ -10,6 +10,7 @@ import re
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+import ledger_evidence as ledger
 from run_starter import ROOT, TASKS, digest, run, render, required, validate_scope
 
 COMMON = 'account marketplace sku currency date'
@@ -69,7 +70,7 @@ def table(name, raw, meta):
     return data
 
 
-def reconcile(meta, raw):
+def reconcile(meta, raw, evidence=None):
     validate_scope(meta)
     if 'data' in meta:
         raise ValueError('unexpected embedded ledger')
@@ -96,6 +97,8 @@ def reconcile(meta, raw):
         if o['maturity'] not in ('mature','immature'):
             raise ValueError('unsupported maturity')
         net = o['gross_revenue'] - o['discount'] - o['tax']
+        if net < 0:
+            raise ValueError('discount and tax exceed gross')
         if net-sum(s[k] for k in ('refund','chargeback','platform_fee','service_cost')) != s['payout']:
             raise ValueError('payout does not reconcile')
     totals = {k:sum(r[k] for r in group.values()) for group in tables.values()
@@ -103,8 +106,11 @@ def reconcile(meta, raw):
     for k in ('gross_revenue','refund','payout','cogs','fulfillment','ad_spend'):
         if totals[k] != amount(meta['controls'][k], k=='payout'):
             raise ValueError('independent control mismatch: '+k)
-    return dict(totals={k:str(v) for k,v in totals.items()},
-                mature=meta['ad_window_closed'] and all(r['maturity']=='mature' for r in orders.values()),
+    audit = ledger.audit(meta,tables,evidence) if evidence is not None else None
+    if meta.get('require_evidence') and audit is None:
+        raise ValueError('source evidence required')
+    return dict(audit=audit,totals={k:str(v) for k,v in totals.items()},
+                mature=(audit is None or audit['refund_mature']) and meta['ad_window_closed'] and all(r['maturity']=='mature' for r in orders.values()),
                 units=sum(int(r['quantity']) for r in orders.values()))
 
 
@@ -121,6 +127,17 @@ def calculate(meta, checked):
         raise ValueError('independent decimal contribution mismatch')
     result['highlights'].insert(0, f"单 SKU 合计 {checked['units']} 件，广告归因销售额 {totals['attributed_sales']} 仅供核查，未叠加至订单收入。")
     result['highlights'].append('按同窗广告支出核算，未按订单分配。归因窗口与订单队列可能错位，不能据此判断广告增量。')
+    result['audit'] = checked['audit']
+    if not checked['audit']:
+        result['evidence_level']='four_table_only'
+        result['withheld'].append('未核对原始成本与退款事件，不能确认最终经营利润')
+        result['highlights'].append('仅核对四表，原始退款、批次、促销及广告分配依据未验证。')
+    else:
+        result['evidence_level']='ledger_reconciled'
+        a = checked['audit']
+        result['highlights'].append(f"成本口径 {a['method']}，跨期退款 {a['late_refund_minor']/100:,.2f}，重叠认领 {a['overlapping_minor']/100:,.2f}，超原窗口触点 {a['beyond_original_window']}。")
+        if not a['refund_mature']:
+            result['next_action'] = '退款观察期未满，等待覆盖完整窗口后重算'
     return result
 
 
@@ -135,7 +152,7 @@ def save(path, value):
         temp.unlink()
 
 
-def pipeline(folder, target, resume=False, check_only=False):
+def pipeline(folder, target, resume=False, check_only=False, evidence=None):
     if ROOT in target.resolve().parents or target.resolve()==ROOT or target.resolve()==folder.resolve() or folder.resolve() in target.resolve().parents:
         raise ValueError('use a new workspace outside the repository and input directory')
     raw = {k:(folder/(k+'.csv')).read_bytes() for k in FIELDS}
@@ -143,7 +160,12 @@ def pipeline(folder, target, resume=False, check_only=False):
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
     code = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in
             (Path(__file__), ROOT/'scripts/run_starter.py', ROOT/TASKS['ad-profit'][0])}
-    checked = reconcile(meta,raw)
+    if evidence is None and (folder/'evidence.json').exists():
+        evidence = json.loads((folder/'evidence.json').read_text())
+    if evidence is not None:
+        hashes['evidence'] = digest(evidence)
+    code['ledger_evidence.py'] = hashlib.sha256(Path(ledger.__file__).read_bytes()).hexdigest()
+    checked = reconcile(meta,raw,evidence)
     stock_path = folder/'replenishment.json'
     stock = None
     if stock_path.exists():
@@ -168,7 +190,7 @@ def pipeline(folder, target, resume=False, check_only=False):
     if stock:
         checkpoint['trace'].append('LIFD_calculated')
         checkpoint['inventory'] = stock
-        checkpoint['unresolved'].append('inventory_gap' if stock['signal'] in ('coverage_gap','constrained') else 'inventory_assumptions')
+        checkpoint['unresolved'].append('inventory_gap' if stock['signal'] in ('coverage_gap','constrained','arrival_unverified') else 'inventory_assumptions')
     state = target/'checkpoint.json'
     if resume:
         if digest(json.loads(state.read_text())) != digest(checkpoint):
@@ -184,7 +206,7 @@ def pipeline(folder, target, resume=False, check_only=False):
     if stock:
         result['owner_review_required'] = [*result['owner_review_required'],'LIFD']
         result['highlights'].append('库存情景：'+stock['conclusion'])
-        if stock['signal'] in ('coverage_gap','constrained'):
+        if stock['signal'] in ('coverage_gap','constrained','arrival_unverified'):
             result['next_action'] = '暂缓扩量评估。'+stock['next_action']+'。'+result['next_action']
             result['withheld'].append('库存冲突解除前的扩量建议')
             result['trace'].append('scale_review_blocked')

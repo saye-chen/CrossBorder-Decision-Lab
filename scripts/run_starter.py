@@ -113,6 +113,7 @@ def prepare(task, payload):
             if not period or period in periods:
                 raise ValueError('period 不能为空或重复')
             periods.add(period)
+        data=dict(data, validate_calendar=True, unit_mode='pieces')
     return data
 
 
@@ -186,10 +187,19 @@ def describe(result, data):
         caps = dict(zip(INVENTORY[-5:], ('供应','现金','仓容','生命周期','保质期')))
         limit = min(data[k] for k in caps)
         details.append(f"最低数量上限 {limit:,} 件（{'、'.join(v for k,v in caps.items() if data[k] == limit)}），箱规 {data['case_pack']} 件，起订量 {data['moq']} 件。")
+        schedule = m['schedule']
+        if schedule.get('unconfirmed_periods'):
+            details.append('未核实的到货期：' + '、'.join(schedule['unconfirmed_periods']))
+        if schedule.get('conservative_break'):
+            details.append('排除未核实到货后，首次低于保护线：' + schedule['conservative_break'])
         if gap:
             result['signal'] = 'coverage_gap'
             result['conclusion'] = f"{gap['period']} 首次低于保护线 {abs(gap['gap']):,} 件，暂缓确认方案"
             action = '核实到货资格与提前调拨方案，消除保护线缺口后重算'
+        elif qty >= raw and schedule.get('conservative_break'):
+            result['signal'] = 'arrival_unverified'
+            result['conclusion'] = '到货尚未核实，保守情景在 '+schedule['conservative_break']+' 跌破保护线'
+            action = '逐批核实可售日、数量和单据，暂缓扩量评估'
         elif qty < raw:
             result['signal'] = 'constrained'
             result['conclusion'] = f'约束后仍差 {round(raw-qty,6):,} 件才达到库存目标'

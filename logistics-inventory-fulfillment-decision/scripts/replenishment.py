@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import math
 import random
+import re
 from datetime import date,timedelta
 from common import main,n,num
 def ceil_step(x,step): return math.ceil(max(0,x)/step)*step
@@ -75,11 +76,16 @@ def run(d):
     if quantile<expected: raise ValueError("target quantile must be >= expected demand")
     safety=quantile-expected;rop=quantile
     raw=target_pos-n(d,"current_inventory_position")
-    step=n(d,"case_pack",1);qty=max(n(d,"moq"),ceil_step(raw,step)) if raw>0 else 0
+    step=n(d,"case_pack",1)
+    minimum=n(d,"moq")
+    if step <= 0 or (d.get("unit_mode","pieces") == "pieces" and
+                     (int(step)!=step or int(minimum)!=minimum)):
+        raise ValueError("positive pack and whole pieces required")
+    qty=ceil_step(max(minimum,raw),step) if raw>0 else 0
     for k in ["supplier_capacity","cash_capacity_units","warehouse_capacity_units","lifecycle_cap","shelf_life_cap"]:
         if k in d: qty=min(qty,n(d,k))
     qty=math.floor(qty/step)*step if qty else 0
-    if raw>0 and qty<n(d,"moq"): raise ValueError("constraints make MOQ infeasible")
+    if raw>0 and (qty<=0 or qty<minimum): raise ValueError("constraints make MOQ infeasible")
     raw_timeline=d.get("timeline")
     projected=[]
     if not isinstance(raw_timeline,list) or not raw_timeline:
@@ -109,6 +115,51 @@ def run(d):
         schedule={"order_date":start.isoformat()};cursor=start
         for key,label in stages:
             cursor+=timedelta(days=int(n(d,key)));schedule[label]=cursor.isoformat()
+    if d.get("validate_calendar") and schedule and projected:
+        labels=[str(row["period"]) for row in projected]
+        first=re.fullmatch(r"(D|week-)([1-9][0-9]*)",labels[0])
+        if first:
+            prefix=first[1]
+            days=1 if prefix=="D" else 7
+            expected_labels=[prefix+str(i+1) for i in range(len(labels))]
+        else:
+            days=1
+            expected_labels=[(start+timedelta(days=i)).isoformat() for i in range(len(labels))]
+        if labels != expected_labels:
+            raise ValueError("timeline must be consecutive from D1, week-1 or order date")
+        horizon=(cursor-start).days
+        if len(labels)*days < max(horizon+1,n(d,"protection_days")):
+            raise ValueError("timeline shorter than protection horizon")
+        seen=set()
+        planned=0
+        balance=n(d,"opening_available")
+        unconfirmed=[]
+        conservative_break=None
+        for i,row in enumerate(raw_timeline):
+            incoming=n(row,"eligible_arrival")
+            if incoming:
+                ref=row.get("receipt_ref")
+                if ref:
+                    if not isinstance(ref,str) or not ref.strip() or ref.strip() in seen:
+                        raise ValueError("invalid or duplicate receipt")
+                    seen.add(ref.strip())
+                if not (ref and row.get("receipt_verified") is True and row.get("sellable_date")):
+                    unconfirmed.append(labels[i])
+                    incoming=0
+                else:
+                    available_on=date.fromisoformat(row["sellable_date"])
+                    if not start+timedelta(days=i*days)<=available_on<start+timedelta(days=(i+1)*days):
+                        raise ValueError("receipt date outside period")
+                    if row.get("receipt_type")!="existing_inbound":
+                        planned+=incoming
+                    if row.get("receipt_type")!="existing_inbound" and (available_on<cursor or planned>qty):
+                        raise ValueError("planned receipt ahead of schedule or above quantity")
+            balance+=incoming-n(row,"demand")-n(row,"reservation")-n(row,"expected_loss")
+            if balance<n(row,"protection_floor") and conservative_break is None:
+                conservative_break=labels[i]
+        schedule.update(unconfirmed_periods=unconfirmed,conservative_break=conservative_break)
+        if unconfirmed and conservative_break:
+            decision="blocked"
     out={"decision":decision,"safety_stock":round(safety,6),"reorder_point":round(rop,6),"raw_order_qty":round(max(0,raw),6),"final_order_qty":round(qty,6),"timeline":projected,"continuity":continuity,"first_break":breaks[0] if breaks else None,"schedule":schedule}
     if joint_meta is not None:
         out["joint_lead_time_demand"]=joint_meta
