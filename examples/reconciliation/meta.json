@@ -1,0 +1,10 @@
+{
+  "case_id":"SYNTHETIC-four-tables","object_id":"SKU-DEMO","sku":"SKU-DEMO",
+  "account":"demo","marketplace":"US","country":"US","platform":"demo-marketplace",
+  "currency":"USD","profile":"P1","attribution_window":"14d","ad_window_closed":true,
+  "start":"2026-09-01","end":"2026-09-02","as_of_time":"2026-10-20T00:00:00-07:00",
+  "source_class":"synthetic_fixture","source_ref":"synthetic:four-tables",
+  "rows":{"orders":2,"settlement":2,"costs":2,"ads":2},
+  "controls":{"gross_revenue":1000,"refund":100,"payout":770,"cogs":300,"fulfillment":100,"ad_spend":200},
+  "external_write":false,"production_ready":false
+}

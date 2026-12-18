@@ -34,3 +34,9 @@ python3 scripts/evaluate_operator_pilot.py /absolute/path/to/completed-blind-rev
 将真实动作和结果回填到案例目录的 `outcome.json`，保留决策版本和指纹；未经检查的填写不自动写入知识库。人工复核真实性、成熟度、来源去重和失败解释后，再按所属域历史回放合同登记。参数更新必须运行变更影响检查、独立评审和回放验证，不能直接改权重以适应一个成功故事。
 
 L4 授权数量、独立资格与正式接受以现有域注册及发布门为准；本工具永远不将这些门标记通过。
+
+## 配对检查
+
+每份评审文件仅使用一种 source_class。建议在顶层登记 `"expected_candidates": ["A","B","C"]`，以便检出全局缺组。未登记时只能核查已出现的候选。评审者应对同一案例的全部匿名候选分别评分。
+
+当 `paired_panel_complete` 为 false 时，对照 `incomplete_case_reviewer_pairs` 查找缺评。单组评审只作描述统计。配对完整仍不证明评审独立，也不能据此推断真实效果。

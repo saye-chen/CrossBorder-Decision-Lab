@@ -13,8 +13,7 @@ VLB 拆解的结构化生产摘要输出协议。Brief Seed 是完整拆解报�
 
 ## 输出规则
 
-- Decision Memo 及以上交付层级必须同时输出完整报告 + Brief Seed
-- Decision Card 可选输出（用户要求时）
+- 在交接制作或用户要求时输出 Brief Seed，独立分析按问题选择篇幅。交接前校验结构、来源、约束和可用状态。
 - Brief Seed 可独立于完整报告被 D10 消费（D10 不需要读完整报告就能启动 Brief 编写）
 - 存在 CIDM Selection Handoff Package 时，Brief Seed 必须与选品卖点对齐
 

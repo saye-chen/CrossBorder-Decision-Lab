@@ -88,3 +88,35 @@ python3 scripts/run_starter.py ad-profit /absolute/path/to/revised-input.json --
 ## 使用授权
 
 本仓库保留现有 [LICENSE](../LICENSE)，本教程不新增复制或商业使用许可。外部试用者请通过 README 中的邮箱联系版权所有者，说明主体、用途、使用范围与是否涉及商业服务；先获得所需书面许可。不要在咨询中附带客户身份、凭证或未授权财务资料。
+
+## 从已分摊的广告明细 CSV 开始
+
+同一对象、币种、站点、核算窗口各跑一个案例。只接受已完成订单与广告费用分摊的脱敏台账，不能把广告归因销售额直接当订单收入，也不能将整笔活动花费复制到每个订单。原始平台报表需要先完成映射与对账。
+
+用以下命令从合成样例生成独立临时目录，体验 CSV 导入。真实数据请另外准备元数据和独立控制总额。
+
+```bash
+work=$(mktemp -d)
+python3 - "$work" <<'PY'
+import csv, json, sys
+from pathlib import Path
+directory = Path(sys.argv[1])
+meta = json.loads(Path('examples/starter/ad-profit.json').read_text())
+rows = meta.pop('data')
+meta['ledger_control'] = {'rows': 1, 'gross_revenue': 1000, 'ad_spend': 200}
+(directory/'meta.json').write_text(json.dumps(meta))
+with (directory/'ledger.csv').open('w', newline='') as f:
+    writer = csv.DictWriter(f,fieldnames=rows[0])
+    writer.writeheader()
+    writer.writerows(rows)
+PY
+python3 scripts/run_starter.py ad-profit "$work/meta.json" --ledger-csv "$work/ledger.csv" --output-dir "$work/result"
+cat "$work/result/decision-card.md"
+```
+
+- 使用 UTF-8，表头以样例 data 的键为准，顺序不限。可在元数据中加入 `"column_map": {"ad_spend":"广告花费"}` 映射名称。删除无关列，金额用非负十进制，缺失值不可填零。
+- 从独立核对记录取得全文件行数、毛收入与广告费，包含 excluded 行。控制总额验证文件完整性，专业计算另按 maturity 排除记录。元数据中不可同时保留 data。
+- 保留原 CSV 的 SHA-256 摘要和核对总额。合成案例不能改标为真实证据。切换商品、国家、平台、币种或来源类别时另建案例。
+- 先看首屏的贡献金额、未成熟记录与静态保本条件。signal 表示测算信号，status 表示复核流程。未成熟记录优先提示暂估。正贡献不能证明广告产生了增量销售。
+
+版本续算时，account、marketplace、profile、tenant_id 如已提供须保持一致。上一版必须是待复核的有效结果，计算摘要须与指标相符。订单号去除首尾空格后应唯一，JSON 中直接拒绝含首尾空格的订单号。广告金额最多六位小数。库存 period 不得重复，仍需按时间顺序提供完整期间。

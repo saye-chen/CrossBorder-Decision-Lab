@@ -21,11 +21,11 @@ description: 默认用中文执行跨境电商内容创意与传播决策。用�
 
 ## 与竞品情报 Skill 的边界
 
-当 `competitive-intelligence-monitoring` 已确认竞品视频/广告素材换版并伴随排名、口碑或投放代理信号时，本 Skill 负责拆解内容机制、产品一致性、迁移性和复制测试；CIM 负责变化确认、时间序列和竞争影响。只在用户提供 CIM 事件卡或明确要求联动时消费；回收内容观测、机制推断、迁移等级、验证和停止条件，不将内容高分直接写成竞品销量或竞争优势事实。
+当 `competitive-intelligence-monitoring` 已确认竞品视频/广告素材换版并伴随排名、口碑或投放代理信号时，本 Skill 负责拆解内容机制、产品一致性、迁移性和复制测试；CIM 负责变化确认、时间序列和竞争影响。可主动对照已核实的竞品信号，正式联动仍须核验 CIM 事件卡；回收内容观测、机制推断、迁移等级、验证和停止条件，不将内容高分直接写成竞品销量或竞争优势事实。
 
 ## 与消费者洞察与客户增长 Skill 的边界
 
-`consumer-insights-customer-growth` 可提供已去识别的高价值人群、生命周期、任务/阻力/语言和内容假设；本 Skill 输出视频机制、产品迁移性、生产方案和可测试变体。只在用户明确要求联动时交换；VLB 不证明客户增量，内容点击/评分不等于增量留存或利润，必须由 CIG 的可信实验/准实验评估。
+`consumer-insights-customer-growth` 可提供已去识别的高价值人群、生命周期、任务/阻力/语言和内容假设；本 Skill 输出视频机制、产品迁移性、生产方案和可测试变体。分析需要时可主动对照已授权、去识别的汇总结论，正式交换仍遵守交接协议；VLB 不证明客户增量，内容点击/评分不等于增量留存或利润，必须由 CIG 的可信实验/准实验评估。
 
 ## 与广告分析 Skill 的边界
 
@@ -124,7 +124,7 @@ python3 "<skill-dir>/scripts/prepare_video_link.py" "<video-url>" --out "$TASK_D
 
 ### Investment Diligence
 
-仅在用户明确要求完整报告、商业尽调、多个市场/平台比较或规模化方案时使用。覆盖内容机制、商业门槛、本地化、合规、单位经济、规模系统和证据台账。
+用户要求完整报告，或实际任务涉及商业尽调、多市场对比、规模化决策时使用。覆盖内容机制、商业门槛、本地化、合规、单位经济、规模系统和证据台账。
 
 完整闭环指结论、证据、推理、风险、动作和验证齐全，不等于所有模块都必须出现。
 
@@ -178,7 +178,7 @@ python3 "<skill-dir>/scripts/prepare_video_link.py" "<video-url>" --out "$TASK_D
 
 ## Production-Ready Brief Seed
 
-每次拆解（Decision Memo 及以上）必须同时输出完整报告和 Brief Seed。Brief Seed 是报告的可执行摘要，面向生产端（D10 达人 Brief、AI 生成工具）直接消费。完整 schema、约束传递规则和 Golden 样例读取 [brief-seed-spec.md](references/brief-seed-spec.md)。
+分析按问题选择篇幅；进入制作交接或用户要求时输出 Brief Seed。Brief Seed 是报告的可执行摘要，面向生产端（D10 达人 Brief、AI 生成工具）直接消费。完整 schema、约束传递规则和 Golden 样例读取 [brief-seed-spec.md](references/brief-seed-spec.md)。
 
 三层结构：
 
@@ -215,8 +215,8 @@ python3 "<skill-dir>/scripts/prepare_video_link.py" "<video-url>" --out "$TASK_D
 9. 本地化是否具体到语言、演员、场景、音乐、卖点、价格和合规动作。
 10. 本任务创建的下载视频、关键帧、截图和临时目录是否已清理。
 11. 是否标注素材来源信号（production_source / traffic_source / commerce_binding），且结论段包含归因前提声明。
-12. Decision Memo 及以上是否同时输出 Production-Ready Brief Seed，且三层约束传递无违反。
-13. 存在 CIDM 选品移交包时，Brief Seed Layer 1 是否与 selling_points_ranked 对齐（或标注 handoff_aligned: false 及原因）。
+12. 需要制作交接时是否提供 Brief Seed，并核验三层约束与交付状态。
+13. 交付 Brief Seed 且存在 CIDM 选品移交包时，Layer 1 是否与 selling_points_ranked 对齐（或标注 handoff_aligned: false 及原因）。
 
 ## PLCO 页面执行路由
 
