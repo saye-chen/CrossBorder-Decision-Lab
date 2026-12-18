@@ -1,0 +1,3 @@
+account,marketplace,sku,currency,date,order_id,cogs,fulfillment
+demo,US,SKU-DEMO,USD,2026-09-01,A,200,60
+demo,US,SKU-DEMO,USD,2026-09-02,B,100,40
