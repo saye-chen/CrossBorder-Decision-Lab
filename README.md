@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [专业能力](#专业能力) · [决策基础设施](#全局决策基础设施) · [协作架构](#专业能力协作架构) · [使用方式](#如何使用) · [维护规则](RULES.md)
 
-> 面向跨境商业的专业决策基础设施，把依赖个人经验的经营判断转化为有证据、有模型、有边界、有动作、有停止规则、可持续积累的决策资产。
+> 竞品降价、退款上升、到货又延迟，还能加广告吗？用 14 个专业域核对利润、库存和准入条件，追溯每个判断的依据与停止条件。
 
 ## 先完成一个经营任务
 
@@ -12,84 +12,39 @@
 | 商品值不值得小预算测 | 单位贡献、保本订单和流量、待验证门槛 |
 | 现在补不补货、补多少 | 数量情景、库存缺口、排期与现金约束 |
 
-从[首次使用教程](guides/getting-started.md)开始：安装与自检 → 合成样例 → 脱敏输入 → 一页测算卡 → 人工复核 → 结果回填。已有资料先看[字段与脱敏说明](guides/input-and-privacy.md)。[平台证据能力](guides/capability-and-evidence.md)和[真实回放评测](guides/pilot-evaluation.md)分别说明可用范围与待验证部分。
+**初次使用** · [运行样例](guides/getting-started.md) → [准备脱敏输入](guides/input-and-privacy.md) → [核对真实资料](guides/field-pilot.md)
+
+**专业复核** · [决策闭环](#连续经营决策闭环) → [BROOK 案例](#brook-联合推演) → [复算与验收](guides/field-pilot.md#复算与验收)
 
 当前统一发布列车：`2026.07`；目标架构：`CBDS-ARCH-2026.07`；共享合同：`ERDG-CONTRACT-2026.07`。
 
-CrossBorder Decision Lab 服务于跨境电商经营者、品牌团队、投资决策者与专业服务团队。它不是一组通用提示词，而是把品类投资、竞争情报、产品、供应采购生产质量、定价财务、履约、页面、广告、达人、内容、营销品牌与客户增长连接成可独立运行、跨域协同和持续进化的专业决策系统。
+CrossBorder Decision Lab 面向跨境经营者、品牌团队、投资者与专业服务团队。它把品类投资、竞争情报、产品、供应与质量、市场准入、定价财务、履约、页面、广告、达人、内容、品牌与客户增长连接起来，让每项专业判断都能单独复核，也能跨域协作。
 
 系统由十四项专业决策能力与三项全局决策基础设施组成：COPO 负责跨域编排，CIDM、CIM、PIPM、SPPQ、LTMA、PPFC、LIFD、MBCM、VLB、CAPM、PLCO、AAMO 与 CIG 分别拥有各自专业主权；ECAE、LCCA 与 ERDG 统一实验因果资格、本地化适用性和治理合同。核心工程与 L1—L3 发布门已经完成，当前成熟度为 `controlled_pilot`。L4 仍需通过真实使用、结果回放、参数校准和独立保证逐步完善；在此之前，不开放真实生产自动决策、高风险用途或外部写入。
 
 ## 真实经营使用指引
 
-CrossBorder Decision Lab 的价值来自进入真实的经营工作流，而不是只进行抽象提问或阅读示例。建议使用者把自己的真实经营数据、业务背景、约束条件、已经做过的决策、实际动作与后续结果带入对应能力中，形成完整的“问题—证据—判断—动作—结果—复盘”闭环。数据越完整、过程越连续、结果越可验证，系统越能帮助你发现盲区、复算经济性、校准阈值，并沉淀适合自己的经营基准。
+先选一个有完整结算的 SKU，保留原始导出版本、订单与退款的关联、成本口径和独立汇总。真实资料须经授权、脱敏并保存在仓库外。历史回放时单独保管后续结果。[07c 模型对照、08d 平台对账、09b 历史回放](guides/field-pilot.md)仍待真实证据。
 
-使用真实数据前，移除密码、API Key、客户身份和不必要的订单隐私；财务数值只在经授权的环境使用，并保留真实计算口径。具体映射和脱敏方式见[资料准备](guides/input-and-privacy.md)。当前项目仍处于 `controlled_pilot`，输出应作为决策辅助和复核材料，不应直接替代专业主体判断、审批或高风险经营决策。
-
-如果你在真实使用中遇到问题，有改进建议，或愿意投稿实际案例、数据结构、决策过程与复盘结果，欢迎联系：
-
-- `chensaye1@gmail.com`
-- `chensaye1@outlook.com`
+建议和问题可联系 `chensaye1@gmail.com` 或 `chensaye1@outlook.com`。请勿发送凭证、客户身份或原始财务报表。
 
 ## 系统价值与长期壁垒
 
-大模型会持续变强，单次生成内容的成本也会持续下降。真正具有长期价值的不是某一个模型，而是建立在模型之上的专业决策基础设施。
-
-CrossBorder Decision Lab 将跨境经营中分散、隐性的个人经验，转化为可以复用和持续积累的系统能力：
-
-- 把模糊问题拆成明确的决策对象、约束、证据、反事实和责任边界；
-- 把“感觉可行”转化为可复算的经济模型、实验方案和行动门槛；
-- 把单点分析连接成品类、竞争、内容、客户、广告、供应链、页面、渠道与品牌的协同决策；
-- 把成功、失败、异常、停止和退出都纳入同一套经营闭环；
-- 把每次使用沉淀为可追溯的判断、动作、结果、修正和业务基准。
-
-系统价值与长期壁垒是同一件事：系统解决的问题越重要，进入真实经营流程越深，积累的决策资产越多，后续决策就越准确、越高效，也越难被简单复制。
-
-```text
-专业决策框架与数学模型
-            ↓
-进入真实跨境经营工作流
-            ↓
-沉淀“问题—证据—判断—动作—结果”
-            ↓
-形成国家、平台、品类与生命周期业务基准
-            ↓
-持续校准模型、门槛、反例与决策路径
-            ↓
-提升决策质量、协作效率与经营确定性
-            ↓
-形成数据资产、工作流、专业治理与组织信任壁垒
-```
+同一次降价，财务关心每单还剩多少贡献，仓储关心何时缺货，运营关心能否承接新增需求。先对齐站点、SKU、币种和观察窗，才能看出分歧来自数据、假设还是行动权限。
 
 ### 为什么它不容易被更强的通用模型替代
 
-通用模型可以理解材料、生成方案和辅助推理，但不会天然拥有一套企业长期积累的：
-
-1. 决策对象和专业主权边界；
-2. 历史判断、版本变化与责任链；
-3. 国家、平台、品类、价格带和生命周期基准；
-4. 成功、失败、异常、停止和退出案例；
-5. 业务动作与后续经营结果之间的连续反馈；
-6. 跨团队共同使用的证据、计算和审批语言。
-
-模型是可以升级和替换的推理引擎；CrossBorder Decision Lab 保留的是模型之上的专业方法、经营上下文、计算工具、协作协议和持续复利的决策资产。
+模型可以换，企业积累的决策资产需要保留。每次判断都要能查到当时可用的证据、计算版本、专业负责人、备选方案和停止规则。按市场、价格带和生命周期拆开比较，避免把一个站点的成功经验直接搬到另一个站点。
 
 ### 面向长期使用的复利机制
 
-经过授权、来源核验、去重、结果成熟与人工复盘的实际使用，才可能增加系统的长期价值：
-
-- 新问题扩展专业场景覆盖；
-- 新证据丰富国家、平台和品类基准；
-- 新动作补充经营策略与执行边界；
-- 新结果修正参数、门槛和反事实；
-- 新失败转化为反例、压力测试和阻断条件；
-- 新协作沉淀为可追溯、可复用的组织工作流。
-
-这使系统从“能够回答专业问题”，逐步发展为“能够持续管理专业决策”。
+随着持续使用，经过授权、去重和独立复核的成熟结果可用于建立经营基准。保留失败、未执行和退出案例，检查预测偏差与同期变化。将反例纳入回归测试，参数变更另行评审。
 
 ## 系统结构
 
 ### 专业能力协作架构
+
+实线展示主要交接，虚线展示跨域约束与反馈。例如，达人寄样先占库存，可履约量会反过来限制广告扩量。
 
 ```mermaid
 flowchart LR
@@ -116,10 +71,14 @@ flowchart LR
     PLCO --> O["客户、伙伴与经营结果"]
     AAMO --> O
     CIG --> O
-    O --> REVIEW["经营复盘与选择性重算<br/>资本 · 经济 · 竞争 · 质量 · 合规"]
+    CAPM -.寄样占用与新增需求.-> LIFD
+    LIFD -.可履约销量.-> AAMO
+    AAMO -.广告后贡献.-> PPFC
+    CIG -.退款与复购.-> PPFC
+    O --> REVIEW["经营复盘与选择性重算<br/>资本 · 经济 · 竞争<br/>质量 · 合规"]
     REVIEW -->|新证据 · 新约束 · 新周期| COPO
 
-    ERDG["ERDG 治理控制面<br/>对象 · 证据 · 计算 · 经济 · 风险 · 状态 · 参数 · 血缘"] --> Q["资格与边界汇合<br/>合同与红线校验 · 因果与增量 Claim 资格 · 本地化适用性资格"]
+    ERDG["ERDG 治理控制面<br/>对象 · 证据 · 计算 · 经济 · 风险 · 状态 · 参数 · 血缘"] --> Q["资格与边界汇合<br/>合同与红线校验<br/>因果与增量资格<br/>本地化适用性资格"]
     ECAE["ECAE<br/>实验、因果与增量资格"] --> Q
     LCCA["LCCA<br/>作用域、时效与迁移上限"] --> Q
     Q -.全周期治理与资格边界.-> COPO
@@ -127,11 +86,15 @@ flowchart LR
     REVIEW -.结果回放与参数校准.-> ERDG
     REVIEW -.实验诊断与复现.-> ECAE
     REVIEW -.动态事实与迁移校准.-> LCCA
+    classDef control fill:#173954,stroke:#173954,color:#ffffff
+    class COPO,ERDG control
 ```
 
 十四项专业能力与 ECAE、LCCA、ERDG 均处于当前受控试点范围。各专业能力保留最终专业主权；ECAE 只裁定实验设计、因果/增量 Claim 资格与证据等级，LCCA 只裁定本地化作用域、动态事实新鲜度、可比性和迁移上限；COPO 只负责编排、冲突升级，以及在各 owner 已批准结论和资源边界内合成协同姿态与安排顺序。它们均不越权批准资本、替代专业结论或执行外部写入。
 
 ### 连续经营决策闭环
+
+下图展示有条件的主路径。G0 检查证据，G2 联审产品、供应、经济与准入，G5 追踪哪些判断需要重算。任何阶段的阻断都优先于后续行动。
 
 ```mermaid
 sequenceDiagram
@@ -156,6 +119,9 @@ sequenceDiagram
     end
     COPO->>E: Gate G0 证据资格
     E-->>COPO: 通过 / 降级 / 阻断
+    break 证据不足以继续
+      COPO-->>U: 返回缺口与可继续的分析范围
+    end
     COPO->>CIDM: 资本姿态
     CIDM-->>COPO: 预算、停止与退出边界
     COPO->>PIPM: 产品定义
@@ -167,9 +133,17 @@ sequenceDiagram
     end
     COPO->>E: Gate G2 产品—供应—经济—准入
     E-->>COPO: 通过 / 部分接受 / 阻断
+    break 准入待审或存在红线
+      COPO-->>U: 暂停相关行动，交专业负责人
+    end
+    opt 批次质量异常
+      SPPQ->>LIFD: 隔离批次并重算可售量
+      LIFD-->>COPO: 标记下游投放假设失效
+    end
     SPPQ->>LIFD: 合格批次、产能与交期
     LIFD-->>COPO: ATP/CTP、履约与逆向计划
     COPO->>M: 定位、内容、达人、页面与广告并行协作
+    Note over COPO,E: 回放时由独立保管人留存预测摘要与截止时间
     M-->>CIG: 转化、获客、服务与伙伴结果
     CIG-->>COPO: Outcome Packet
     par 经营复盘
@@ -182,16 +156,62 @@ sequenceDiagram
     E-->>COPO: child cycle 与影响闭包
     COPO->>CIDM: 实际经营结果
     CIDM-->>COPO: 追加 / 维持 / 收缩 / 退出
-    COPO-->>U: 新的当前有效经营姿态
+    COPO-->>U: 返回复核状态、有效版本与下一步
 ```
 
 连续时序只展示跨阶段主链；市场能力组中的五项专业能力仍各自拥有主权，并通过标准 Packet 交接。完整能力注册表位于 [`governance/domain-architecture-registry.json`](governance/domain-architecture-registry.json)。全系统统一使用 v2 交接与 Decision Cycle；旧 v1 运行主链已经退役。
 
-### 一个决策如何形成经营闭环
+### 经营数据与专业计算
 
-例如，一家卖家准备评估美国 Amazon 宠物饮水机品类。CIDM 判断是否值得进入及投入边界，CIM 核验竞争变化，CIG 固定客户任务与阻力，PIPM 定义可验证产品，LTMA 限定准入与宣传边界，PPFC 复算价格、利润和现金峰值，SPPQ 与 LIFD 判断供应、批次、库存和履约是否可承诺，MBCM、VLB、CAPM、PLCO 与 AAMO 在各自主权内完成上市与增长协同。
+```mermaid
+flowchart TB
+    A["订单 · 结算 · 退款"] --> D["对齐账号、站点、SKU、币种和经营日"]
+    B["采购 · 汇率 · 批次 · 在途"] --> D
+    C["广告 · 活动 · 客户队列"] --> D
+    D --> E{"核对来源、总额与成熟窗口"}
+    E -->|缺数或冲突| H["补证或标记暂估，限制用途"]
+    E -->|可核算| F["批次成本 FIFO 或移动平均<br/>净收入与费用分摊"]
+    F --> G["广告前后贡献 · 现金谷底 · 失销"]
+    G --> J["专业复核与结果回放"]
+    classDef review fill:#d8f4eb,stroke:#157760,color:#103f35
+    class J review
+```
 
-系统不会把一次分析当作最终答案。销量、退货、广告增量、质量、履约和现金结果形成 Outcome Packet；新结果只触发受影响域重算，由对应专业 Owner 决定追加、维持、修正、收缩或退出，并生成下一周期的当前有效经营姿态。
+[四表对账](guides/decision-validation.md)可以检查算术一致性。追溯到批次、促销、汇率和归因还需[来源台账](guides/stress-audit.md)。平台连接器目前仅定义合同，真实导出需逐版本验证。
+
+### 跨域经营约束与情景推演
+
+```mermaid
+flowchart TB
+    A["维持投放 · 减半 · 仅自然与达人"] --> B["逐日扣除寄样和隔离库存，按可售量重算贡献"]
+    B --> C{"现金、压力利润、保本量、质量、库存和留存均满足？"}
+    C -->|否| D["保留失败原因，调整假设后重算"]
+    C -->|是| E["按贡献比较，记录失销"]
+    E --> F{"市场准入已确认？"}
+    F -->|否| G["阻断放量，交专业复核"]
+    F -->|是| H["送负责人审核，禁止自动执行"]
+    classDef hold fill:#ffedce,stroke:#a25408,color:#713609
+    classDef review fill:#d8f4eb,stroke:#157760,color:#103f35
+    class D,G hold
+    class H review
+```
+
+BROOK 回归将各域结果、门槛和版本绑定到同一请求。替换专业结果后，旧回执会失效。临时密钥仅验证该流程，不能证明已获得独立审批。
+
+### BROOK 联合推演
+
+**合成案例** · 美国宠物饮水机竞品从 89 美元降到 69 美元。跟价、退款率升至 18%、到货推迟至第 20 天时，达人带来的需求能兑现多少？
+
+| 美元，数量除外 | 基准 0000000 | 七项风险叠加 1111111 |
+|---|---:|---:|
+| 历史 500 单活动贡献 | 8,145 | −5,985 |
+| 现金谷底 | 3,673.18 | −977.70 |
+| 未来 21 天发货 / 失销件数 | 407 / 0 | 355 / 215 |
+| 维持投放的预测贡献 | 4,974.63 | −7,178.35 |
+
+基准方案在压力下贡献降至 **−754.25 美元**。减半投放和仅保留自然与达人两种方案通过经营约束，但准入待审，均不能放量。详见[三档测算与恢复条件](guides/field-pilot.md#brook)。
+
+[10a–10o](guides/stress-audit.md)覆盖 9 个商品、28 项反例与 50 次组合扰动。[11a–11r](guides/joint-operations-audit.md)覆盖 128 组情景、384 个方案、两轮反馈。频数只表示测试覆盖，不代表风险概率。
 
 ## 专业能力
 
@@ -199,20 +219,20 @@ sequenceDiagram
 
 | Skill | Runtime | 主要解决的问题 | 专业入口 |
 |---|---|---|---|
-| **CIDM** | `CIDM-2026.07` + `OSL-v1` | 什么值得进入、投资、测试、放量、收缩或退出？外部信号只生成受治理候选。 | [品类投资决策](category-investment-decision/SKILL.md) |
-| **CIM** | `CIM-2026.07` | 竞品是谁、发生了什么变化、为什么重要、如何响应？ | [竞品情报监控](competitive-intelligence-monitoring/SKILL.md) |
-| **VLB** | `VLB-2026.07` | 内容为什么有效、能否迁移、如何生产、测试和规模化？ | [内容创意与传播](video-link-breakdown/SKILL.md) |
-| **CIG** | `CIG-2026.07` | 客户是谁、需求和阻力是什么、什么是真增量、如何增长？ | [消费者洞察与客户增长](consumer-insights-customer-growth/SKILL.md) |
-| **AAMO** | `AAMO-2026.07` | 广告能否投、问题在哪里、真实增量多少、如何配置和停止？ | [广告分析、测量与优化](advertising-analysis-measurement-optimization/SKILL.md) |
-| **LIFD** | `LIFD-2026.07` | 走什么路线和仓、何时补货、库存怎么分、如何履约和退出？ | [物流、库存与履约](logistics-inventory-fulfillment-decision/SKILL.md) |
-| **PLCO** | `PLCO-2026.07` | 店铺和页面能否承接，标题、主图、详情或落地页具体怎么改？ | [平台、店铺与转化](platform-store-listing-conversion/SKILL.md) |
-| **CAPM** | `CAPM-2026.07` | 找谁合作、如何报价、寄样、签约、购买权利、经营联盟和退出？ | [达人与联盟经营](creator-affiliate-partnership-management/SKILL.md) |
-| **MBCM** | `MBCM-2026.07` | 如何分层、定位、上市、建设品牌、组织活动和编排营销资源？ | [营销、品牌与活动](marketing-brand-campaign-management/SKILL.md) |
-| **PPFC** | `PPFC-2026.07` | 售价、利润、贡献、保本指标、财务约束和现金风险应该如何计算与调整？ | [定价、利润、财务与现金流](pricing-profit-finance-cashflow-decision/SKILL.md) |
-| **PIPM** | `PIPM-2026.07` | 产品机会如何转化为可验证的产品定义、规格、MVP和路线图？ | [产品创新与产品管理](product-innovation-product-management/SKILL.md) |
-| **SPPQ** | `SPPQ-2026.07` | 供应商是否可信、采购能否承诺、生产和批次是否可以放行、事故如何恢复？ | [供应商、采购、生产与质量](supplier-procurement-production-quality-decision/SKILL.md) |
-| **LTMA** | `LTMA-2026.07` | 当前证据下能否继续商业准备，哪些动作须阻断、补证或交适格专业主体复核？ | [法律、税务、IP 与市场准入](legal-tax-intellectual-property-market-access-decision/SKILL.md) |
-| **COPO** | `COPO-2026.07` | 多域问题如何诊断、升级冲突、合成 owner 已批准的经营姿态并安排依赖顺序？ | [跨域经营姿态与决策编排](cross-domain-operating-posture-orchestration/SKILL.md) |
+| **CIDM** | `CIDM-2026.07` + `OSL-v1` | 比较品类投入、保本销量与退出条件，外部信号只生成候选。 | [品类投资决策](category-investment-decision/SKILL.md) |
+| **CIM** | `CIM-2026.07` | 区分临时优惠与持续降价，核对竞品、时间和可比规格。 | [竞品情报监控](competitive-intelligence-monitoring/SKILL.md) |
+| **VLB** | `VLB-2026.07` | 拆解视频机制与迁移条件，核算素材投入和可承受获客成本。 | [内容创意与传播](video-link-breakdown/SKILL.md) |
+| **CIG** | `CIG-2026.07` | 按经营时区核对留存队列，识别复购阻力与增量证据缺口。 | [消费者洞察与客户增长](consumer-insights-customer-growth/SKILL.md) |
+| **AAMO** | `AAMO-2026.07` | 核对成熟贡献与重复归因，制定预算、扩量和停止条件。 | [广告分析、测量与优化](advertising-analysis-measurement-optimization/SKILL.md) |
+| **LIFD** | `LIFD-2026.07` | 核实在途可售日、箱规和产能，判断补货、调拨、履约与失销风险。 | [物流、库存与履约](logistics-inventory-fulfillment-decision/SKILL.md) |
+| **PLCO** | `PLCO-2026.07` | 检查主推变体库存及流量承接，定位店铺、主图与详情页转化问题。 | [平台、店铺与转化](platform-store-listing-conversion/SKILL.md) |
+| **CAPM** | `CAPM-2026.07` | 评估达人报价、寄样消耗、需求峰值、授权、联盟结算与退出。 | [达人与联盟经营](creator-affiliate-partnership-management/SKILL.md) |
+| **MBCM** | `MBCM-2026.07` | 确定品牌定位与上市节奏，区分固定和变动费用，复算活动压力保本点。 | [营销、品牌与活动](marketing-brand-campaign-management/SKILL.md) |
+| **PPFC** | `PPFC-2026.07` | 复算定价、贡献、汇率及回款影响，判断现金谷底与资金缺口。 | [定价、利润、财务与现金流](pricing-profit-finance-cashflow-decision/SKILL.md) |
+| **PIPM** | `PIPM-2026.07` | 将机会转成规格、MVP 和路线图，校验公差链与包装计量单位。 | [产品创新与产品管理](product-innovation-product-management/SKILL.md) |
+| **SPPQ** | `SPPQ-2026.07` | 评估供应商、采购与产能，判断异常批次的隔离、放行和恢复条件。 | [供应商、采购、生产与质量](supplier-procurement-production-quality-decision/SKILL.md) |
+| **LTMA** | `LTMA-2026.07` | 识别法律、税务、知识产权及准入缺口，区分待审与已获确认。 | [法律、税务、IP 与市场准入](legal-tax-intellectual-property-market-access-decision/SKILL.md) |
+| **COPO** | `COPO-2026.07` | 校验路由、回执与依赖，升级冲突，按已批准的边界安排协作顺序。 | [跨域经营姿态与决策编排](cross-domain-operating-posture-orchestration/SKILL.md) |
 
 共享底座不拥有业务最终决策主权：
 
@@ -238,10 +258,9 @@ sequenceDiagram
 
 ## 当前能力
 
-当前版本已经形成十四项可独立运行、可跨域联动的专业决策能力，并完成：
+当前版本已经形成十四项可独立运行、可跨域联动的专业决策能力。受控试点覆盖以下内容。
 
-- 报告合同登记表 `governance/report-contract-registry.json` 覆盖专业报告、Decision Card、跨域/极端报告、CAPM 五类报告、MBCM 十类报告、结构化 JSON 报告和 ECAE 基础报告；`scripts/validate_report_contracts.py` 是统一报告交付门。
-
+- 报告合同与交付校验见 `governance/report-contract-registry.json` 和 `scripts/validate_report_contracts.py`。
 - 专业场景与生命周期覆盖；
 - 确定性经济模型与统计估计工具；
 - 单 Skill、跨 Skill 和连续追问执行；
@@ -293,34 +312,22 @@ flowchart LR
 
 ## 如何使用
 
-### 1. 完成首次启动，再描述问题
+### 1. 用样例核验环境
 
-先按[首次使用教程](guides/getting-started.md)运行一个样例，核对输入、输出及补数提示。
+在仓库根目录使用 Python 3.12 和独立虚拟环境，按[首次使用教程](guides/getting-started.md)安装依赖。以下命令只使用合成输入，输出到新的临时目录。
 
-例如：
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -B scripts/run_starter.py ad-profit examples/starter/ad-profit.json --output-dir "$(mktemp -d)/result"
+```
 
-- “这个品类是否值得进入美国 Amazon？”
-- “竞品最近为什么突然增长？”
-- “这条视频为什么有效，适不适合我的产品？”
-- “这批客户为什么没有复购？”
-- “广告有订单但没有利润，应该怎么处理？”
-- “现在应该补多少库存、走哪个仓？”
-- “这个 Listing 的主图和详情页具体怎么改？”
-- “这个达人值不值得寄样和签约？”
-- “新品应该如何定位、上市和组织营销活动？”
-- “不同平台费率和陆海空运成本变化后，售价、利润和保本 ROAS 应该是多少？”
+### 2. Agent 如何选择和交接 Skills
 
-### 2. 由主 Skill 完成专业判断
+以“广告有单但不赚钱，还能加预算吗”为例。先让 AAMO 核对成熟订单与支出，再由 PPFC 核对现金、LIFD 核实可售量。单域问题可直接使用相应 Skill。复杂任务由 COPO 协调依赖，图中的箭头表示证据与约束的传递，不代表所有模块都会自动运行。
 
-主 Skill 固定对象、证据、约束和决策目标，调用相应模型并输出行动、成功条件、停止规则和需要承接的其他专业域。
+### 3. 复核与回放
 
-### 3. 按需进行跨 Skill 联动
-
-复杂问题可以由多个 Skill 交换经过版本化的证据和约束，但最终结论仍由拥有该决策主权的 Skill 给出。
-
-### 4. 持续回填与校准
-
-实际动作和经营结果回填后，系统更新业务基准、参数、反例和下一阶段决策。
+按对象、周期、版本和用途核对交接包。若供应质量变化，先重算库存，再复核依赖库存的投放建议。保留原判断及反例，先冻结预测再揭盲。经独立复核后才能提议调整参数。
 
 ## 仓库导航
 

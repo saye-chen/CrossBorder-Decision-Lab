@@ -123,5 +123,62 @@ class HomepageIntegrity(unittest.TestCase):
             self.assertIn(anchor, self.en)
 
 
+    def test_bilingual_diagram_topology_and_feedback(self):
+        def topology(page):
+            graphs = re.findall(r"```mermaid\n([\s\S]*?)\n```", page)
+            self.assertEqual(len(graphs), 5)
+            shapes = []
+            for graph in graphs:
+                # Preserve node IDs, direction, participants and branches, ignoring label translations.
+                graph = re.sub(r'\[".*?"\]|\{".*?"\}|\|[^|]*\|', '', graph)
+                graph = re.sub(r' -\..*?\.->', ' -.->', graph)
+                graph = re.sub(r'(?m)^(\s*(?:participant|actor) \w+) as .*$', r'\1', graph)
+                graph = re.sub(r'(?m)^(\s*(?:par|break|opt)) .*$', r'\1', graph)
+                shapes.append([line.split(':')[0].strip() for line in graph.splitlines() if line.strip()])
+            for edge in ('CAPM -.-> LIFD', 'LIFD -.-> AAMO', 'AAMO -.-> PPFC', 'CIG -.-> PPFC'):
+                self.assertIn(edge, shapes[0])
+            self.assertEqual(shapes[1].count('break'), 2)
+            self.assertIn('opt', shapes[1])
+            return shapes
+        self.assertEqual(topology(self.zh), topology(self.en))
+
+    def test_bilingual_field_guide_and_case(self):
+        self.assertLessEqual(len(self.en.splitlines()), 370)
+        guides = [(ROOT / 'guides' / name).read_text(encoding='utf-8')
+                  for name in ('field-pilot.md', 'field-pilot.en.md')]
+        for pair in ((self.zh, self.en), guides):
+            left, right = pair
+            for term in ('07c', '08d', '09b', '0000000', '1111111', '−754.25'):
+                self.assertIn(term, left)
+                self.assertIn(term, right)
+            self.assertEqual(re.findall(r'```bash\n(.*?)```', left, re.S),
+                             re.findall(r'```bash\n(.*?)```', right, re.S))
+            def numeric_cells(text):
+                return re.findall(r'(?m)(?<=\| )−?[\d,.]+(?: / \d+)?(?= \|)', text)
+            self.assertEqual(numeric_cells(left), numeric_cells(right))
+        for guide in guides:
+            self.assertEqual(re.findall(r'(?m)^\| (D\d\d) ', guide),
+                             [f'D{i:02d}' for i in range(1, 15)])
+        for page in (self.zh, self.en):
+            for skill in ('LTMA', 'COPO', *SKILLS):
+                self.assertEqual(page.count(f'| **{skill}** |'), 1)
+            for value in ('4,974.63', '−7,178.35', '355 / 215'):
+                self.assertIn(value, page)
+
+    def test_home_and_guide_relative_links(self):
+        for name in ('README.md', 'README.en.md', 'guides/field-pilot.md', 'guides/field-pilot.en.md'):
+            source = ROOT / name
+            for href in re.findall(r'\]\(([^)]+)\)', source.read_text(encoding='utf-8')):
+                if href.startswith(('https://', 'mailto:')):
+                    continue
+                file, _, anchor = href.partition('#')
+                target = source.parent / file if file else source
+                self.assertTrue(target.exists(), (name, href))
+                if anchor:
+                    headings = re.findall(r'^#+ (.+)$', target.read_text(encoding='utf-8'), re.M)
+                    ids = [re.sub(r'[^\w -]', '', title.lower()).replace(' ', '-') for title in headings]
+                    self.assertIn(anchor, ids, (name, href))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
