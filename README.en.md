@@ -1,8 +1,8 @@
 # CrossBorder Decision Lab
 
-[中文首页](README.md) · [Professional Capabilities](#professional-capabilities) · [Decision Infrastructure](#global-decision-infrastructure) · [Collaboration Architecture](#professional-capability-architecture) · [How to Use](#how-to-use)
+[中文首页](README.md) · [Professional Capabilities](#professional-capabilities) · [Decision Infrastructure](#global-decision-infrastructure) · [Collaboration Architecture](#professional-capability-architecture) · [How to Use](#how-to-use) · [Rules](RULES.md)
 
-> Professional decision infrastructure for cross-border commerce—turning experience-dependent judgment into evidence-based, model-backed, actionable, and compounding decision assets.
+> A competitor cuts prices, refunds rise and deliveries slip. Can you still scale ads? Trace the margin, inventory and market access checks behind the answer across 14 domains.
 
 ## Start with one operating task
 
@@ -12,87 +12,39 @@
 | Decide whether to prepare a small product test | Unit contribution, break-even orders and traffic assumptions |
 | Prepare a replenishment review | Quantity scenario, inventory gaps and availability dates |
 
-Follow the [getting-started guide (Chinese)](guides/getting-started.md): environment check, synthetic example, authorized inputs, one-page calculation card, human review and outcome feedback. See [field mapping and privacy](guides/input-and-privacy.md), [capability evidence](guides/capability-and-evidence.md) and [pilot evaluation](guides/pilot-evaluation.md). These are preparation tools, not approved operating decisions; connectors remain contract-only.
+**First run** · [Run a sample](#how-to-use) → [Privacy guide (Chinese)](guides/input-and-privacy.md) → [Prepare evidence](guides/field-pilot.en.md)
 
+**Professional review** · [Decision loop](#continuous-operating-decision-loop) → [BROOK case](#brook-scenario) → [Reproduce the checks](guides/field-pilot.en.md#reproduce-the-checks)
 
 Current release train: `2026.07`; target architecture: `CBDS-ARCH-2026.07`; shared contract: `ERDG-CONTRACT-2026.07`.
 
-CrossBorder Decision Lab is built for cross-border operators, brands, investors, and professional teams. It connects category investment, competitive intelligence, product, supply/procurement/production/quality, legal/tax/IP/market access, pricing finance, fulfillment, conversion, advertising, partnerships, content, marketing, and customer growth into fourteen professional domains that can operate independently and collaborate under shared decision contracts.
+CrossBorder Decision Lab is built for cross-border operators, brands, investors, and professional teams. It connects category investment, competitive intelligence, product, supply/procurement/production/quality, legal/tax/IP/market access, pricing and finance, fulfillment, conversion, advertising, partnerships, content, marketing, and customer growth into fourteen professional domains that can operate independently and collaborate under shared decision contracts.
 
 The system combines fourteen professional decision capabilities with three global foundations. COPO orchestrates cross-domain work; CIDM, CIM, PIPM, SPPQ, LTMA, PPFC, LIFD, MBCM, VLB, CAPM, PLCO, AAMO, and CIG retain their respective professional sovereignty. ECAE, LCCA, and ERDG govern causal eligibility, localization applicability, and shared decision contracts. Core engineering and L1–L3 release gates are complete, with maturity at `controlled_pilot`. L4 will advance through real use, outcome replay, parameter calibration, and independent assurance; until then, production automation, high-stakes use, and external writes remain unavailable.
 
 ## Guidance for Real-World Use
 
-CrossBorder Decision Lab creates the most value when it is embedded in real operating workflows, not used only for abstract questions or examples. Bring your actual operating data, business context, constraints, decisions already made, actions taken, and subsequent outcomes into the relevant capability. The more complete and continuous the evidence, and the more verifiable the outcomes, the better the system can surface blind spots, recompute economics, calibrate thresholds, and build operating benchmarks for your business.
+Start with one settled SKU. Preserve export versions, order-to-refund links, cost definitions and independent totals. Keep authorized, de-identified files outside the repository. Withhold future outcomes for replay. [07c model comparison, 08d platform reconciliation and 09b historical replay](guides/field-pilot.en.md) still need real evidence.
 
-Before using real data, remove or replace passwords, API keys, customer identities, order-level privacy, unpublished financial information, and any other sensitive material that should not be shared. The project remains in `controlled_pilot`; its outputs should support decision-making and review, not directly replace professional judgment, approval, or high-stakes operating decisions.
-
-For questions, suggestions, or submissions of real cases, data structures, decision processes, and outcome reviews, contact:
-
-- `chensaye1@gmail.com`
-- `chensaye1@outlook.com`
+Send questions or suggestions to `chensaye1@gmail.com` or `chensaye1@outlook.com`. Keep credentials, customer identities and raw financial reports private.
 
 ## System Value and Long-Term Defensibility
 
-Foundation models will continue to improve, and the cost of generating individual answers will continue to decline. The durable value lies above the model: professional decision infrastructure embedded in real operating workflows.
-
-CrossBorder Decision Lab converts fragmented operating experience into reusable system capabilities:
-
-- explicit decision objects, constraints, evidence, counterfactuals, and ownership;
-- auditable economics, experiments, action thresholds, and stopping rules;
-- coordinated decisions across markets, customers, media, supply, pages, partners, and brands;
-- one operating loop for success, failure, incidents, reduction, and exit;
-- compounding records of questions, evidence, judgments, actions, outcomes, and corrections.
-
-System value and defensibility are the same flywheel. The more important the decisions, the deeper the system is embedded in workflows, and the more decision assets it accumulates, the more effective—and harder to reproduce—the system becomes.
-
-```text
-Professional decision frameworks and models
-                    ↓
-Embedded cross-border operating workflows
-                    ↓
-Question–evidence–judgment–action–outcome records
-                    ↓
-Country, platform, category, and lifecycle benchmarks
-                    ↓
-Continuously calibrated models, gates, and counterexamples
-                    ↓
-Higher decision quality and operating certainty
-                    ↓
-Defensibility through data assets, workflows, governance, and trust
-```
-
-Models are replaceable reasoning engines. The durable layer is the accumulated professional method, operating context, calculation tools, shared governance, and decision history.
+For the same price cut, finance asks about contribution per order, warehouse teams ask when stock runs out, and marketing asks whether demand can be served. Align marketplace, SKU, currency and observation window before resolving differences in data, assumptions or authority.
 
 ### Why stronger general-purpose models do not replace it
 
-General-purpose models can interpret materials, generate plans, and support reasoning, but they do not inherently possess a company's accumulated:
-
-1. decision objects and professional ownership boundaries;
-2. historical judgments, version changes, and accountability chains;
-3. country, platform, category, price-band, and lifecycle benchmarks;
-4. success, failure, incident, stopping, and exit cases;
-5. continuous links between operating actions and subsequent results;
-6. shared evidence, calculation, and approval language across teams.
-
-Models are upgradeable and replaceable reasoning engines. CrossBorder Decision Lab preserves the professional methods, operating context, calculation tools, collaboration protocols, and compounding decision assets above them.
+A model upgrade should preserve the evidence available at decision time, calculation version, owner, alternatives and stopping rules. Compare markets, price bands and lifecycle stages separately before transferring a finding.
 
 ### The compounding mechanism of long-term use
 
-Authorized, verified, deduplicated and reviewed use with mature outcomes can increase the system's long-term value:
-
-- new questions expand professional scenario coverage;
-- new evidence enriches country, platform, and category benchmarks;
-- new actions extend operating strategies and execution boundaries;
-- new outcomes recalibrate parameters, gates, and counterfactuals;
-- new failures become counterexamples, pressure tests, and blocking conditions;
-- new collaboration becomes traceable and reusable organizational workflow.
-
-This moves the system from “answering professional questions” toward “continuously managing professional decisions.”
+Authorized, deduplicated and independently reviewed mature outcomes can inform operating benchmarks. Include failures, unexecuted plans and exits when examining forecast errors and concurrent changes. Add counterexamples to regression tests and review parameter changes separately.
 
 ## System Architecture
 
 ### Professional capability architecture
+
+Solid arrows show primary handoffs. Dotted arrows show constraints and feedback. Creator samples consume inventory, which can limit ad scaling.
 
 ```mermaid
 flowchart LR
@@ -104,7 +56,7 @@ flowchart LR
     COPO --> PPFC["PPFC<br/>Pricing, profit, and cash"]
 
     CIDM --> PIPM["PIPM<br/>Product definition"]
-    PIPM --> SPPQ["SPPQ<br/>Supply, procurement, production, and quality"]
+    PIPM --> SPPQ["SPPQ<br/>Supply, procurement,<br/>production and quality"]
     LTMA -.access and continuous compliance.-> SPPQ
     PPFC -.economic and cash boundaries.-> SPPQ
     SPPQ --> LIFD["LIFD<br/>Logistics, inventory, and fulfillment"]
@@ -116,25 +68,33 @@ flowchart LR
     VLB --> AAMO["AAMO<br/>Advertising measurement"]
     CAPM --> PLCO
     CAPM --> AAMO
-    PLCO --> O["Customer, partner, and operating outcomes"]
+    PLCO --> O["Customer, partner<br/>and operating outcomes"]
     AAMO --> O
     CIG --> O
-    O --> REVIEW["Operating review and selective recomputation<br/>capital · economics · competition · quality · compliance"]
+    CAPM -.samples and demand.-> LIFD
+    LIFD -.fulfillable units.-> AAMO
+    AAMO -.post-ad contribution.-> PPFC
+    CIG -.refunds and repeat sales.-> PPFC
+    O --> REVIEW["Review and recompute<br/>capital · economics · competition<br/>quality · compliance"]
     REVIEW -->|new evidence · constraints · cycle| COPO
 
-    ERDG["ERDG governance control plane<br/>objects · evidence · calculations · economics · risk · state · parameters · lineage"] --> Q["Qualification and boundary convergence<br/>contract and redline validation · causal and incremental claim eligibility · localization applicability"]
-    ECAE["ECAE<br/>experiment, causal, and incrementality eligibility"] --> Q
+    ERDG["ERDG governance control plane<br/>objects · evidence · calculations<br/>economics · risk · state<br/>parameters · lineage"] --> Q["Eligibility checks<br/>contracts and redlines<br/>causal claims and localization"]
+    ECAE["ECAE<br/>experiments, causality<br/>and incrementality"] --> Q
     LCCA["LCCA<br/>scope, freshness, and transfer ceiling"] --> Q
-    Q -.whole-cycle governance and qualification.-> COPO
+    Q -.cycle governance.-> COPO
     Q -.claim and localization boundaries.-> O
     REVIEW -.outcome replay and parameter calibration.-> ERDG
     REVIEW -.experiment diagnostics and reproduction.-> ECAE
     REVIEW -.dynamic-fact and transfer calibration.-> LCCA
+    classDef control fill:#173954,stroke:#173954,color:#ffffff
+    class COPO,ERDG control
 ```
 
 The fourteen professional capabilities plus ECAE, LCCA, and ERDG are within the current controlled-pilot scope. Each professional capability retains decision sovereignty. ECAE governs causal and incremental claim eligibility; LCCA governs localization scope, dynamic-fact freshness, comparability, and transferability ceilings; COPO orchestrates owner-approved conclusions and dependency order. None may override professional conclusions, approve capital outside its authority, or write externally.
 
 ### Continuous operating decision loop
+
+G0 checks evidence. G2 joins product, supply, economics and access checks. G5 traces affected decisions. A blocking condition at any stage takes precedence over the remaining path.
 
 ```mermaid
 sequenceDiagram
@@ -159,6 +119,9 @@ sequenceDiagram
     end
     COPO->>E: G0 evidence qualification
     E-->>COPO: Pass / degrade / block
+    break Insufficient evidence to proceed
+      COPO-->>U: Report gaps and permitted analysis
+    end
     COPO->>CIDM: Capital posture
     CIDM-->>COPO: Budget, stop, and exit boundaries
     COPO->>PIPM: Product definition
@@ -170,9 +133,17 @@ sequenceDiagram
     end
     COPO->>E: G2 product-supply-economics-access
     E-->>COPO: Pass / partially accept / block
+    break Access pending or redline present
+      COPO-->>U: Hold affected actions for owner review
+    end
+    opt Batch quality incident
+      SPPQ->>LIFD: Quarantine batch and recompute availability
+      LIFD-->>COPO: Invalidate downstream ad assumptions
+    end
     SPPQ->>LIFD: Qualified batch, capacity, and lead time
     LIFD-->>COPO: ATP/CTP, fulfillment, and reverse plan
     COPO->>M: Parallel positioning, content, creator, page, and media work
+    Note over COPO,E: For replay, a custodian retains the forecast hash and cutoff
     M-->>CIG: Conversion, acquisition, service, and partner outcomes
     CIG-->>COPO: Outcome Packet
     par Operating review
@@ -185,16 +156,62 @@ sequenceDiagram
     E-->>COPO: Child cycle and impact closure
     COPO->>CIDM: Actual operating results
     CIDM-->>COPO: Add / hold / reduce / exit
-    COPO-->>U: New current effective operating posture
+    COPO-->>U: Review status, effective version and next step
 ```
 
 The sequence shows the cross-phase spine only. The five market capabilities retain separate sovereignty and exchange standard packets. The authoritative capability registry is [`governance/domain-architecture-registry.json`](governance/domain-architecture-registry.json). The whole system uses v2 handoffs and Decision Cycle; the old v1 runtime path is retired.
 
-### How one decision becomes an operating loop
+### Operating data and calculations
 
-Consider a seller evaluating the pet-water-fountain category on Amazon US. CIDM owns entry and capital boundaries; CIM verifies competitive change; CIG fixes customer jobs and friction; PIPM defines a testable product; LTMA limits market-access and claim use; PPFC recomputes price, profit, and peak cash; SPPQ and LIFD determine whether supply, batch quality, inventory, and fulfillment can be committed; MBCM, VLB, CAPM, PLCO, and AAMO coordinate launch and growth within their respective authority.
+```mermaid
+flowchart TB
+    A["Orders · settlement · refunds"] --> D["Align account, marketplace, SKU, currency and business day"]
+    B["Purchases · FX · lots · inbound"] --> D
+    C["Ads · campaigns · cohorts"] --> D
+    D --> E{"Sources, totals and maturity checked?"}
+    E -->|Gaps or conflicts| H["Seek evidence or restrict provisional use"]
+    E -->|Ready| F["FIFO or moving average<br/>Net revenue and expense allocation"]
+    F --> G["Pre/post-ad contribution · cash trough · lost sales"]
+    G --> J["Owner review and replay"]
+    classDef review fill:#d8f4eb,stroke:#157760,color:#103f35
+    class J review
+```
 
-The system does not treat the first analysis as final. Sales, returns, incrementality, quality, fulfillment, and cash outcomes form an Outcome Packet. New evidence selectively recomputes only affected domains; their professional owners then add, hold, correct, reduce, or exit and issue the next current-effective operating posture.
+[Four-table reconciliation](guides/decision-validation.md) checks arithmetic. Lot, promotion, FX and attribution checks require [source ledgers](guides/stress-audit.md). Connectors define contracts only. Validate each real export version separately.
+
+### Cross-domain constraints and scenarios
+
+```mermaid
+flowchart TB
+    A["Full ads · half ads · organic and creator only"] --> B["Account for samples and holds, then price daily shipments"]
+    B --> C{"Cash, stress margin, break-even, quality, stock and retention pass?"}
+    C -->|No| D["Record cause and rerun with revised assumptions"]
+    C -->|Yes| E["Compare contribution and record lost sales"]
+    E --> F{"Market access confirmed?"}
+    F -->|No| G["Block scaling for professional review"]
+    F -->|Yes| H["Submit for owner review without execution"]
+    classDef hold fill:#ffedce,stroke:#a25408,color:#713609
+    classDef review fill:#d8f4eb,stroke:#157760,color:#103f35
+    class D,G hold
+    class H review
+```
+
+The BROOK regression binds results, gates and revision to each request. Replacing a domain result invalidates the old receipt. Temporary test keys exercise this check without providing independent approvals.
+
+### BROOK scenario
+
+**Synthetic case** · A US pet fountain competitor cuts price from USD 89 to 69. With a matching price, 18% refunds and delivery delayed to day 20, how much creator demand can the seller serve?
+
+| USD except units | Base 0000000 | Seven risks 1111111 |
+|---|---:|---:|
+| Historical campaign contribution on 500 orders | 8,145 | −5,985 |
+| Cash trough | 3,673.18 | −977.70 |
+| Next 21 days, shipped / lost units | 407 / 0 | 355 / 215 |
+| Forecast contribution at full spend | 4,974.63 | −7,178.35 |
+
+Under stress, base contribution falls to **−754.25 USD**. Half spend and organic plus creator sales pass operating constraints. Pending market access review blocks both. See [the three options and reopening criteria](guides/field-pilot.en.md#brook).
+
+[10a–10o](guides/stress-audit.md) covers 9 products, 28 checks and 50 combined perturbations. [11a–11r](guides/joint-operations-audit.md) covers 128 scenarios, 384 options and two rounds. Frequencies measure test coverage, not risk probabilities.
 
 ## Professional Capabilities
 
@@ -202,22 +219,20 @@ Choose the primary Skill by the decision that must be made. Platform coverage, p
 
 | Skill | Runtime | Decision owned | Entry |
 |---|---|---|---|
-| CIDM | `CIDM-2026.07` + `OSL-v1` | Enter, invest, test, scale, reduce, or exit; external signals create governed candidates only | [Category Investment](category-investment-decision/SKILL.md) |
-| CIM | `CIM-2026.07` | Identify competitors, detect change, interpret impact, and respond | [Competitive Intelligence](competitive-intelligence-monitoring/SKILL.md) |
-| VLB | `VLB-2026.07` | Explain, adapt, produce, test, and scale content mechanisms | [Content Creative](video-link-breakdown/SKILL.md) |
-| CIG | `CIG-2026.07` | Understand customers, friction, incremental value, and growth | [Customer Growth](consumer-insights-customer-growth/SKILL.md) |
-| AAMO | `AAMO-2026.07` | Diagnose, measure, budget, scale, or stop advertising | [Advertising](advertising-analysis-measurement-optimization/SKILL.md) |
-| LIFD | `LIFD-2026.07` | Route, replenish, allocate, fulfill, recover, or exit | [Logistics and Inventory](logistics-inventory-fulfillment-decision/SKILL.md) |
-| PLCO | `PLCO-2026.07` | Diagnose and improve stores, listings, pages, and funnels | [Platform and Conversion](platform-store-listing-conversion/SKILL.md) |
-| CAPM | `CAPM-2026.07` | Select, price, contract, operate, renew, or exit partners | [Creator and Affiliate](creator-affiliate-partnership-management/SKILL.md) |
-| MBCM | `MBCM-2026.07` | Segment, position, launch, build brands, and orchestrate campaigns | [Marketing and Brand](marketing-brand-campaign-management/SKILL.md) |
-| PPFC | `PPFC-2026.07` | Calculate and adjust price, profit, contribution, break-even metrics, financial constraints, and cash risk | [Pricing, Profit, Finance, and Cash Flow](pricing-profit-finance-cashflow-decision/SKILL.md) |
-| PIPM | `PIPM-2026.07` | Turn opportunities into traceable product definitions, specifications, MVPs, and roadmaps | [Product Innovation and Product Management](product-innovation-product-management/SKILL.md) |
-| SPPQ | `SPPQ-2026.07` | Qualify suppliers, govern procurement commitments, release production and batches, and recover supply or quality failures | [Supplier, Procurement, Production, and Quality](supplier-procurement-production-quality-decision/SKILL.md) |
-| LTMA | `LTMA-2026.07` | Gate commercial market access, cap actions, bound claims, and route qualified professional review | [Legal, Tax, IP, and Market Access](legal-tax-intellectual-property-market-access-decision/SKILL.md) |
-| COPO | `COPO-2026.07` | Diagnose multi-domain problems, escalate conflicts, synthesize owner-approved operating postures, and sequence dependencies | [Cross-domain Operating Posture Orchestration](cross-domain-operating-posture-orchestration/SKILL.md) |
-
-Detailed platform coverage, models, workflows, inputs, outputs, and failure boundaries live inside each Skill.
+| **CIDM** | `CIDM-2026.07` + `OSL-v1` | Compare category investment, break-even volume and exit rules. External signals only create candidates. | [Category Investment](category-investment-decision/SKILL.md) |
+| **CIM** | `CIM-2026.07` | Distinguish temporary offers from sustained price cuts using dated, comparable products. | [Competitive Intelligence](competitive-intelligence-monitoring/SKILL.md) |
+| **VLB** | `VLB-2026.07` | Analyze creative mechanisms, transfer limits, production spend and affordable acquisition cost. | [Content Creative](video-link-breakdown/SKILL.md) |
+| **CIG** | `CIG-2026.07` | Measure cohort retention in business time and examine repurchase friction and incremental evidence. | [Customer Growth](consumer-insights-customer-growth/SKILL.md) |
+| **AAMO** | `AAMO-2026.07` | Reconcile mature contribution and overlapping claims before budgeting, scaling or stopping ads. | [Advertising](advertising-analysis-measurement-optimization/SKILL.md) |
+| **LIFD** | `LIFD-2026.07` | Check sellable dates, packs and capacity for replenishment, transfers, fulfillment and lost sales. | [Logistics and Inventory](logistics-inventory-fulfillment-decision/SKILL.md) |
+| **PLCO** | `PLCO-2026.07` | Check hero variant availability and diagnose store, image and detail-page conversion. | [Platform and Conversion](platform-store-listing-conversion/SKILL.md) |
+| **CAPM** | `CAPM-2026.07` | Assess creator quotes, sample use, demand spikes, rights, affiliate settlement and exit. | [Creator and Affiliate](creator-affiliate-partnership-management/SKILL.md) |
+| **MBCM** | `MBCM-2026.07` | Plan positioning and launches. Separate fixed and variable costs for stressed campaign break-even. | [Marketing and Brand](marketing-brand-campaign-management/SKILL.md) |
+| **PPFC** | `PPFC-2026.07` | Recompute pricing, contribution, FX and payout effects to identify cash troughs and funding gaps. | [Pricing, Profit, Finance, and Cash Flow](pricing-profit-finance-cashflow-decision/SKILL.md) |
+| **PIPM** | `PIPM-2026.07` | Translate needs into specifications, MVPs and roadmaps. Check tolerance stacks and packaging units. | [Product Innovation and Product Management](product-innovation-product-management/SKILL.md) |
+| **SPPQ** | `SPPQ-2026.07` | Evaluate suppliers, procurement and capacity. Define batch quarantine, release and recovery conditions. | [Supplier, Procurement, Production, and Quality](supplier-procurement-production-quality-decision/SKILL.md) |
+| **LTMA** | `LTMA-2026.07` | Screen legal, tax, IP and market access gaps. Distinguish pending review from clearance. | [Legal, Tax, IP, and Market Access](legal-tax-intellectual-property-market-access-decision/SKILL.md) |
+| **COPO** | `COPO-2026.07` | Validate routes, receipts and dependencies. Escalate conflicts and sequence work within approved limits. | [Cross-domain Operating Posture Orchestration](cross-domain-operating-posture-orchestration/SKILL.md) |
 
 Shared foundations do not own final business decisions:
 
@@ -228,7 +243,7 @@ Shared foundations do not own final business decisions:
 
 ## Global Decision Infrastructure
 
-The fourteen professional capabilities share [`ERDG-CONTRACT-2026.07`](governance/erdg/ERDG.md). [ECAE](experiment-causal-assessment/SKILL.md) governs causal-evidence eligibility, while [LCCA](localization-country-calibration/SKILL.md) governs scope, dynamic facts, deterministic conversions, comparability, and transferability ceilings. Every capability retains its professional models, thresholds, and final business decisions.
+The fourteen professional capabilities share [`ERDG-CONTRACT-2026.07`](governance/erdg/ERDG.md). [ECAE](experiment-causal-assessment/SKILL.md) governs causal-evidence eligibility, while [LCCA](localization-country-calibration/SKILL.md) governs scope, dynamic facts, deterministic conversions, comparability, and transferability ceilings. Domain owners retain their models, thresholds and decisions. COPO coordinates their work.
 
 Before domain reasoning, the [`Prompt Intake Guard`](governance/interaction/interaction-governance.md) routes a request to answer, ask, research, calculate, or block. Only ERDG-passed Decision Packets can compile into operator-facing Playbooks. Dynamic platform claims use [versioned knowledge cards](governance/platform-knowledge/platform-knowledge-contract.md) with evidence status, sources, review dates, and invalidation conditions. External evidence follows the [Connector contract](governance/connectors/connector-governance.md); all current manifests are read-only contracts and grant no external-write authority.
 
@@ -296,37 +311,28 @@ The diagram shows how candidate discovery is governed, not a parallel investment
 
 ## How to Use
 
-### 1. Describe the decision in natural language
+### 1. Check the environment with a sample
 
-Examples:
+In the repository root, use a Python 3.12 virtual environment. This example uses synthetic data and writes to a fresh temporary directory. See the [setup guide in Chinese](guides/getting-started.md).
 
-- “Should we enter this category on Amazon US?”
-- “Why did this competitor suddenly start growing?”
-- “Why does this video work, and does the mechanism fit our product?”
-- “Why did this customer cohort fail to repurchase?”
-- “Our ads generate orders but no profit—what should we do?”
-- “How much should we replenish, and which warehouse should we use?”
-- “How should we rewrite this Listing and rebuild its image set?”
-- “Is this creator worth sampling and contracting?”
-- “How should we position, launch, and market this new product?”
-- “How should price, profit, and break-even ROAS change when platform fees and land, sea, or air freight change?”
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -B scripts/run_starter.py ad-profit examples/starter/ad-profit.json --output-dir "$(mktemp -d)/result"
+```
 
-### 2. Let the primary Skill make the professional judgment
+### 2. How an agent selects and hands off Skills
 
-The owning Skill fixes the decision object, evidence, constraints, and objective; runs the relevant models; and returns actions, success conditions, stopping rules, and any required handoffs.
+“Ads produce orders but little profit. Can we increase spend?” Start with AAMO for mature orders and spend, PPFC for cash and LIFD for sellable inventory. A single question may need only one Skill. COPO coordinates dependencies for complex tasks. Arrows show evidence and constraint flows without implying automatic invocation of every module.
 
-### 3. Add cross-Skill collaboration when needed
+### 3. Review and replay
 
-Complex decisions can exchange versioned evidence and constraints across domains, while the Skill that owns the decision retains the final conclusion.
-
-### 4. Feed outcomes back into the system
-
-Operating actions and results update benchmarks, parameters, counterexamples, and the next decision cycle.
+Check object, cycle, version and permitted use on each handoff. If batch quality changes, recompute inventory before reviewing dependent ad recommendations. Preserve previous judgments and counterexamples. Freeze forecasts before revealing outcomes and require independent review before proposing parameter changes.
 
 ## Repository Navigation
 
 | Location | Purpose |
 |---|---|
+| [Field guide](guides/field-pilot.en.md) and [starter examples](examples/starter/) | Reconciliation, replay, sample inputs and checks |
 | Fourteen professional capability directories | Professional workflows, models, references, and tests |
 | [`evaluations/`](evaluations/) | Single-Skill, cross-Skill, multi-turn, adversarial, and extreme scenarios |
 | [`governance/`](governance/) | Ownership, maturity, change-impact, and shared contracts |
@@ -334,6 +340,7 @@ Operating actions and results update benchmarks, parameters, counterexamples, an
 | [`experiment-causal-assessment/`](experiment-causal-assessment/SKILL.md) | ECAE experiment design, causal qualification, evidence grades, diagnostics, reproducibility, consumer acceptance, and reserved L4 gates |
 | [`localization-country-calibration/`](localization-country-calibration/SKILL.md) | LCCA localization scope, dynamic facts, deterministic conversion, comparability, transferability, consumer acceptance, and reserved L4 gates |
 | [`governance/foundation-capability-registry.json`](governance/foundation-capability-registry.json) | ECAE/LCCA identities, capabilities, consumers, sovereignty, and maturity |
+| [`governance/report-contract-registry.json`](governance/report-contract-registry.json) | Report, decision card and structured output contracts |
 | [`governance/interaction/`](governance/interaction/interaction-governance.md) | Prompt Intake Guard and controlled Decision Packet-to-Operator Playbook compilation |
 | [`governance/platform-knowledge/`](governance/platform-knowledge/platform-knowledge-contract.md) | Versioned, expiring platform knowledge cards for PLCO, AAMO, and LIFD |
 | [`governance/connectors/`](governance/connectors/connector-governance.md) | Read-only SP-API, Seller Central, ads, and ERP evidence contracts plus Action Gateway |
