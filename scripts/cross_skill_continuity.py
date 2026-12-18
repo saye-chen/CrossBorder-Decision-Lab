@@ -25,12 +25,14 @@ def transition(old,new):
  effect,recheck=TRANSITIONS[(old,new)]; return {"effect":effect,"required":recheck,"history_preserved":True}
 
 def adjudicate(claims):
- eligible=[c for c in claims if c.get("object_match") and c.get("current") and c.get("reproducible")]
+ relevant=[c for c in claims if c.get("object_match") is True and c.get("current") is True]
+ eligible=[dict(c) for c in relevant if c.get("reproducible") is True]
  if any(c.get("redline") for c in eligible): return {"state":"blocked","winner":None,"reason":"non_compensable_redline"}
+ if any(c.get("redline") for c in relevant):return {"state":"blocked","winner":None,"reason":"unverified_redline"}
  for c in eligible:c["quality_score"]=(c.get("evidence_grade",0),c.get("independent_sources",0),c.get("verified_at",''))
  ranked=sorted(eligible,key=lambda c:c["quality_score"],reverse=True)
  if not ranked:return {"state":"inconclusive","winner":None,"reason":"no_eligible_claim"}
- if len(ranked)>1 and ranked[0]["quality_score"]==ranked[1]["quality_score"] and ranked[0].get("value")!=ranked[1].get("value"):return {"state":"inconclusive","winner":None,"reason":"unresolved_peer_conflict"}
+ if any(c["quality_score"]==ranked[0]["quality_score"] and c.get("value")!=ranked[0].get("value") for c in ranked[1:]):return {"state":"inconclusive","winner":None,"reason":"unresolved_peer_conflict"}
  return {"state":"validated","winner":ranked[0]["id"],"reason":"strongest_eligible_evidence"}
 
 class Ledger:
@@ -50,6 +52,16 @@ def recovery(blocked_requirements,closed_requirements):
  return {"state":"recovered" if not missing else "blocked","missing":missing,"resume":"controlled" if not missing else "none"}
 
 def partial_failure(failed_domains,claims):
- affected=sorted(c["id"] for c in claims if set(c.get("depends_on",[]))&set(failed_domains))
+ downstream={}
+ for c in claims:
+  for parent in c.get("depends_on",[]):downstream.setdefault(parent,set()).add(c["id"])
+ invalid=set(failed_domains)
+ todo=list(invalid)
+ while todo:
+  for child in downstream.get(todo.pop(),()):
+   if child not in invalid:
+    invalid.add(child)
+    todo.append(child)
+ affected=sorted(invalid.intersection(c["id"] for c in claims))
  preserved=sorted(c["id"] for c in claims if c["id"] not in affected and c.get("state")=="validated")
  return {"state":"partially_failed","affected":affected,"preserved":preserved,"overall_pass":False}
