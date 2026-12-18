@@ -75,3 +75,7 @@ python3 scripts/validate_synthetic_boundaries.py
 ## 10 专业数据与压力回归
 
 [逐项核销、复跑命令及证据要求](stress-audit.md)。10a–10o 的合成验收不改变 07c、08d、09b 的真实验证状态。
+
+## 11 联合经营决策
+
+[11a–11r 逐项核销和复跑边界](joint-operations-audit.md)。合成验收仅覆盖下列场景，真实证据要求保持不变。

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+from copy import deepcopy
 import hashlib
 import json
 import os
@@ -143,11 +144,13 @@ def validate_trusted_ledger(ledger: dict[str, Any], cycle_id: str, scope_ref: st
 def route_scenario(scenario: str, scope_ref: str) -> dict[str, Any]:
     if scenario not in SCENARIOS:
         raise CopoError(ERRORS["unsupported"], scenario)
-    row = SCENARIOS[scenario]
+    row = deepcopy(SCENARIOS[scenario])
     return {"route_id": f"ROUTE-{scenario}", "scope_ref": scope_ref, "scenario": scenario,
             **row, "external_write": False}
 
 def validate_canonical_route(route: dict[str, Any]) -> None:
+    if not isinstance(route.get("scope_ref"),str) or not route["scope_ref"].strip() or route.get("external_write") is not False:
+        raise CopoError(ERRORS["overreach"],"invalid route scope or write flag")
     canonical=route_scenario(route.get("scenario", ""),route.get("scope_ref", ""))
     fields=("route_id","scope_ref","scenario","mode","required_owners","conditional_owners","gates","dependencies","external_write")
     if any(route.get(field)!=canonical.get(field) for field in fields):
@@ -275,7 +278,14 @@ def topological_order(dependencies: dict[str, list[str]]) -> list[str]:
 def posture_qualification(route: dict[str, Any], receipts: list[dict[str, Any]], gates: dict[str, str],
                           f02: str, requested: str, *, cycle_id: str, now: str,
                           trusted_ledger: dict[str, Any]) -> dict[str, Any]:
+    validate_canonical_route(route)
     entries = validate_trusted_ledger(trusted_ledger, cycle_id, route["scope_ref"], now)
+    if requested not in ("no_action","repair","maintain","scale","contract","exit"):
+        raise CopoError(ERRORS["unsupported"],"unknown posture")
+    if requested=="scale" and route["scenario"]!="scale_readiness":
+        raise CopoError(ERRORS["overreach"], "scale requires readiness route")
+    if len({r.get("owner") for r in receipts})!=len(receipts):
+        raise CopoError(ERRORS["overreach"],"duplicate owner receipt")
     validated: list[dict[str, Any]] = []
     for receipt in receipts:
         owner = receipt.get("owner")
@@ -304,6 +314,7 @@ def posture_qualification(route: dict[str, Any], receipts: list[dict[str, Any]],
 
 def build_coordination_plan(route: dict[str, Any], receipts: list[dict[str, Any]], owner_actions: list[dict[str, Any]],
                             *, cycle_id: str, now: str, trusted_ledger: dict[str, Any]) -> dict[str, Any]:
+    validate_canonical_route(route)
     entries = validate_trusted_ledger(trusted_ledger, cycle_id, route["scope_ref"], now)
     approved: dict[str, dict[str, Any]] = {}
     for receipt in receipts:
@@ -312,10 +323,13 @@ def build_coordination_plan(route: dict[str, Any], receipts: list[dict[str, Any]
             raise CopoError(ERRORS["stale"], f"missing trusted packet ledger entry for {owner}")
         if validate_receipt(receipt, {"cycle_id": cycle_id, "scope_ref": route["scope_ref"], "owner": owner, "owner_authority":entries[owner]["owner_authority"], "packet_version": entries[owner]["packet_version"], "packet_hash": entries[owner]["packet_hash"]}, now) == "accepted":
             approved[receipt["receipt_id"]] = receipt
+    if len({a.get("action_ref") for a in owner_actions})!=len(owner_actions):
+        raise CopoError(ERRORS["overreach"],"duplicate action")
     for action in owner_actions:
         receipt = approved.get(action.get("approval_ref"))
         if (
             receipt is None
+            or action.get("owner") not in route["required_owners"] + route["conditional_owners"]
             or action.get("owner") == "D14"
             or receipt.get("owner") != action.get("owner")
             or receipt.get("scope_ref") != route.get("scope_ref")
@@ -401,6 +415,7 @@ def causal_wording_ceiling(ce_grade: str) -> str:
 
 def optional_failure_status(route: dict[str, Any], receipts: list[dict[str, Any]], *, cycle_id: str,
                             now: str, trusted_ledger: dict[str, Any]) -> str:
+    validate_canonical_route(route)
     entries = validate_trusted_ledger(trusted_ledger, cycle_id, route["scope_ref"], now)
     conditional = set(route["conditional_owners"])
     for receipt in receipts:
@@ -425,3 +440,34 @@ def transition_posture(status: str, event: str) -> str:
     if target is None:
         raise CopoError(ERRORS["state"], f"illegal posture transition {status}->{event}")
     return target
+
+
+def qualify_joint_results(route, receipts, gates, f02, requested, *, cycle_id, now,
+                          trusted_ledger, results, revision, previous=None):
+    """Bind signed request references to an exact read-only joint calculation."""
+    validate_canonical_route(route)
+    if type(revision) is not int or revision < 1 or (revision == 1) != (previous is None):
+        raise CopoError(ERRORS["stale"], "invalid calculation revision")
+    owners = {f"D{i:02d}" for i in range(1,14)}
+    if set(results) != owners or any(results[o] is None for o in owners):
+        raise CopoError(ERRORS["owner_missing"], "incomplete joint calculation")
+    if gates.get("market_access_claim")=="passed" and (
+        results["D05"].get("status")!="passed" or
+        results["D05"].get("confirmed_professional_conclusion") is not True
+    ):
+        raise CopoError(ERRORS["gate"], "market access lacks professional clearance")
+    if previous is not None and (not isinstance(previous,str) or not previous.startswith("joint:") or len(previous)!=70):
+        raise CopoError(ERRORS["stale"], "invalid predecessor reference")
+    if any(r.get("packet_version")!=revision for r in receipts):
+        raise CopoError(ERRORS["stale"], "receipt revision mismatch")
+    if not owners.issubset({r.get("owner") for r in receipts}):
+        raise CopoError(ERRORS["owner_missing"], "joint receipt missing")
+    context = dict(version=1, scope=route["scope_ref"], cycle=cycle_id, revision=revision,
+                   previous=previous, route=route, requested=requested, gates=gates,
+                   f02=f02, results=results, external_write=False)
+    ref = "joint:" + canonical_hash(context)
+    if any(r.get("request_ref") != ref for r in receipts):
+        raise CopoError(ERRORS["hash"], "receipt does not bind joint calculation")
+    outcome = posture_qualification(route, receipts, gates, f02, requested, cycle_id=cycle_id,
+                                    now=now, trusted_ledger=trusted_ledger)
+    return dict(outcome, request_ref=ref)

@@ -32,7 +32,7 @@ def constraints(p):
     for x in p["specifications"]:
         value=d(x["value"],x["id"]);minimum=d(x["min"],x["id"]);maximum=d(x["max"],x["id"])
         if minimum>maximum or value<minimum or value>maximum: violations.append(x["id"])
-        if not x.get("unit"): violations.append(x["id"]+":unit")
+        if not x.get("unit") or any(x.get(k,x["unit"])!=x["unit"] for k in ("min_unit","max_unit","value_unit")): violations.append(x["id"]+":unit")
     selected=set(p.get("selected_features",[]))
     for a,b in p.get("mutually_exclusive",[]):
         if a in selected and b in selected: violations.append(f"exclusive:{a}:{b}")
@@ -51,6 +51,8 @@ def variants(p):
     net=demand-cann-complexity
     return {"net_incremental_demand":out(net),"cannibalization_rate":out(cann/demand) if demand else None,"status":"blocked" if gates(p) else ("proposed" if net>0 else "rejected"),"failed_gates":gates(p)}
 def packaging(p):
+    if p.get("dimension_unit","cm")!="cm" or p.get("weight_unit","kg")!="kg":
+        raise ModelError("packaging_requires_cm_kg")
     l,w,h=(d(p[x],x) for x in ("length_cm","width_cm","height_cm"));div=d(p["dimensional_divisor_cm3_per_kg"],"divisor")
     if min(l,w,h,div)<=0: raise ModelError("positive_required")
     volume=l*w*h;dim=volume/div;failed=gates(p)
@@ -85,6 +87,10 @@ def trace(p):
 def tolerance_stack(p):
     rows=p.get("contributors",[])
     if not rows: raise ModelError("contributors_required")
+    unit=p.get("assembly_unit",rows[0].get("unit"))
+    if unit not in ("mm","cm","m","um","µm","in","g","kg","mg","oz","lb") or any(x.get("unit")!=unit for x in rows):
+        raise ModelError("inconsistent_assembly_units")
+    if d(p["assembly_min"],"min")>d(p["assembly_max"],"max"): raise ModelError("inverted_limits")
     nominal=sum((d(x["nominal"],x["id"]) for x in rows),Decimal(0));worst_low=sum((d(x["nominal"],x["id"])-d(x["minus"],x["id"]) for x in rows),Decimal(0));worst_high=sum((d(x["nominal"],x["id"])+d(x["plus"],x["id"]) for x in rows),Decimal(0))
     if any(d(x["minus"],x["id"])<0 or d(x["plus"],x["id"])<0 or not x.get("unit") for x in rows):raise ModelError("invalid_tolerance_contributor")
     low=d(p["assembly_min"],"assembly_min");high=d(p["assembly_max"],"assembly_max");failed=gates(p);feasible=worst_low>=low and worst_high<=high and not failed
