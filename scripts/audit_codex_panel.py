@@ -38,7 +38,7 @@ def observe(events, profiles):
                     r"(?m)^name: " + re.escape(spec["skill"]) + r"\s*$", output
                 ):
                     entries.setdefault(code, ref)
-        if "interaction-governance.md" in cmd or re.search(
+        if "load_materials.py" in cmd or "interaction-governance.md" in cmd or re.search(
             r"\{(?:[\w-]+,)*interaction-governance(?:,[\w-]+)*\}\.md", cmd
         ):
             if re.search(

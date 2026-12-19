@@ -5,7 +5,9 @@ description: 默认用中文执行跨境商品的商业市场准入、法规合�
 
 # D05 法律、税务、知识产权与市场准入决策
 
-**先定位再判断**：将 DIR 替换为本 SKILL.md 所在目录。每次新开 shell 都先用 `cd -P` 进入真实目录。先读共享协议（同轮可复用）与专业要求，再按任务补读对应章节。
+**首步必做** 从本入口所在目录执行 `cd -P 'DIR' && python3 -B ../governance/load_materials.py LTMA`。DIR 换成实际目录。联合判断先读各主责 SKILL.md，命令一次列齐代号（广告 AAMO、利润 PPFC、库存 LIFD、因果 ECAE，自动补 COPO）。保留完整输出，不裁剪或猜文件名。逐域列依据、限制、结论，再按任务补读细则。若工作区有 case.json，先记住其绝对路径，执行 `python3 -B ../scripts/execute_case.py 绝对路径` 核算并检查回执，失败不得编造。仅编辑不调用。
+
+加载器不可用时才按本域路径恢复，读完全文并报告缺口。
 
 ```sh
 cd -P 'DIR' && cat ../governance/interaction/interaction-governance.md && head -25 references/professional-depth-governance.md

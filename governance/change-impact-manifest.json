@@ -17,10 +17,10 @@
     },
     "interaction-platform-connector-governance": {
       "owner": "repository",
-      "authoritative_sources": ["scripts/skill_runtime.py", "scripts/route_benchmark.py", "scripts/install_skills.py", "governance/interaction", "governance/connectors", "governance/platform-knowledge"],
+      "authoritative_sources": ["governance/materials.json", "governance/load_materials.py", "scripts/execute_case.py", "scripts/execution_benchmark.py", "scripts/skill_runtime.py", "scripts/route_benchmark.py", "scripts/install_skills.py", "governance/interaction", "governance/connectors", "governance/platform-knowledge"],
       "consumers": ["category-investment-decision", "competitive-intelligence-monitoring", "product-innovation-product-management", "supplier-procurement-production-quality-decision", "legal-tax-intellectual-property-market-access-decision", "pricing-profit-finance-cashflow-decision", "logistics-inventory-fulfillment-decision", "platform-store-listing-conversion", "advertising-analysis-measurement-optimization", "creator-affiliate-partnership-management", "video-link-breakdown", "marketing-brand-campaign-management", "consumer-insights-customer-growth"],
-      "validators": ["scripts/audit_codex_panel.py", "scripts/validate_operational_governance_depth.py", "governance/connectors/scripts/validate_connector_contract.py", "governance/platform-knowledge/scripts/validate_platform_cards.py"],
-      "tests": ["scripts/test_skill_runtime.py", "scripts/test_operational_governance_depth.py", "scripts/test_full_repository_audit.py"],
+      "validators": ["scripts/audit_execution.py", "scripts/professional_review.py", "scripts/audit_codex_panel.py", "scripts/validate_operational_governance_depth.py", "governance/connectors/scripts/validate_connector_contract.py", "governance/platform-knowledge/scripts/validate_platform_cards.py"],
+      "tests": ["scripts/test_professional_review.py", "scripts/test_skill_runtime.py", "scripts/test_operational_governance_depth.py", "scripts/test_full_repository_audit.py"],
       "evaluations": ["evaluations/risk-weighted-coverage-ledger.json"]
     },
     "knowledge-and-delivery-quality-gate": {
