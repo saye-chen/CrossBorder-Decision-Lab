@@ -5,6 +5,14 @@ description: 默认用中文执行专家级跨境达人合作与联盟经营决�
 
 # CAPM 达人与联盟经营决策
 
+**先定位再判断**：将 DIR 替换为本 SKILL.md 所在目录。每次新开 shell 都先用 `cd -P` 进入真实目录。先读共享协议（同轮可复用）与专业要求，再按任务补读对应章节。
+
+```sh
+cd -P 'DIR' && cat ../governance/interaction/interaction-governance.md && head -25 references/professional-depth-governance.md
+```
+
+失败时用本入口真实路径重试；仍缺失则列出缺口并暂停受影响的判断。不得从安装目录直接拼接共享路径。分开合作条款、授权用途、寄样消耗与结算，核实履约及退出条件。 交接前核对每个动作和约束的主责入口；多业务域另读编排入口。定量结论保留脚本、输入版本与复算结果；缺数先索取，不自行批准行动。
+
 运行时版本：`CAPM-2026.07`。
 
 成熟度：`controlled pilot`；真实历史回放门通过前不得声明 `production ready`。

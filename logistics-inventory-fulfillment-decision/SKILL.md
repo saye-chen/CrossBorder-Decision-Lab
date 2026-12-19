@@ -5,6 +5,14 @@ description: 默认用中文执行专家级跨境物流、库存与履约决策�
 
 # 物流、库存与履约决策
 
+**先定位再判断**：将 DIR 替换为本 SKILL.md 所在目录。每次新开 shell 都先用 `cd -P` 进入真实目录。先读共享协议（同轮可复用）与专业要求，再按任务补读对应章节。
+
+```sh
+cd -P 'DIR' && cat ../governance/interaction/interaction-governance.md && head -25 references/professional-depth-governance.md
+```
+
+失败时用本入口真实路径重试；仍缺失则列出缺口并暂停受影响的判断。不得从安装目录直接拼接共享路径。只计可售库存与可信到货。涉及广告投放调整时同时读取广告与跨域编排入口，输出缺口日和可承接上限。 交接前核对每个动作和约束的主责入口；多业务域另读编排入口。定量结论保留脚本、输入版本与复算结果；缺数先索取，不自行批准行动。
+
 跨域统一硬门禁：物流/库存报告或 handoff 交付前运行 `python3 ../governance/decision-quality/validate_domain_quality.py <report> --handoff`。
 
 运行时版本：`LIFD-2026.07`。

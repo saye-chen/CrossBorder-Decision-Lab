@@ -5,6 +5,14 @@ description: 默认用中文执行跨境电商实验设计、因果识别、净�
 
 # 实验与因果评估底座（ECAE）
 
+**先定位再判断**：将 DIR 替换为本 SKILL.md 所在目录。每次新开 shell 都先用 `cd -P` 进入真实目录。先读共享协议（同轮可复用）与专业要求，再按任务补读对应章节。
+
+```sh
+cd -P 'DIR' && cat ../governance/interaction/interaction-governance.md && head -25 references/professional-depth-governance.md
+```
+
+失败时用本入口真实路径重试；仍缺失则列出缺口并暂停受影响的判断。不得从安装目录直接拼接共享路径。先定估计对象、识别假设、污染与流失风险。证据不足时限制因果措辞。 交接前核对每个动作和约束的主责入口；多业务域另读编排入口。定量结论保留脚本、输入版本与复算结果；缺数先索取，不自行批准行动。
+
 跨域统一硬门禁：实验报告或 F01 handoff 交付前运行 `python3 ../governance/decision-quality/validate_domain_quality.py <report> --handoff`；缺少反事实、证据等级、成功/停止/回滚和适用范围时保持 `blocked`。
 
 ## 目标与不可突破边界
