@@ -1,0 +1,82 @@
+{
+  "CIDM": {
+    "path": "category-investment-decision/references/professional-depth-governance.md",
+    "sha256": "c0652272f16375951ae0564bfb7a397df18f95e4ff1c9f48a05975266b29efb2",
+    "duty": "按情景比较资本回收、机会成本、退出残值与停止条件"
+  },
+  "CIM": {
+    "path": "competitive-intelligence-monitoring/references/professional-depth-governance.md",
+    "sha256": "e2e7a084b1150a209f910e5d881e3ea50aa5c9e753c13da3c7a3f86aac4f20e3",
+    "duty": "同款同市场按到手价和持续时间区分券、价格调整与断货"
+  },
+  "PIPM": {
+    "path": "product-innovation-product-management/references/professional-depth-governance.md",
+    "sha256": "6708d6b9a9f588434c1430b8555b56d3ac1ffdf763bdba3c5078e2c4b79d0444",
+    "duty": "将证据映射到规格、测试工况、验收阈值与反例"
+  },
+  "SPPQ": {
+    "path": "supplier-procurement-production-quality-decision/references/professional-depth-governance.md",
+    "sha256": "f1afb8f3f24509c35511e6e43a657d1e12d806fd6352ddf6af8ec726ccf1dbdd",
+    "duty": "核对量产批次抽样、良率区间、产能和延期损失"
+  },
+  "LTMA": {
+    "path": "legal-tax-intellectual-property-market-access-decision/references/professional-depth-governance.md",
+    "sha256": "9644497759b0d618be402a41d1ae29e3a0c94c22ab6d780ff2282a3a91f856b1",
+    "duty": "按市场、品类与生效日期核对准入证据，未确认不放行"
+  },
+  "PPFC": {
+    "path": "pricing-profit-finance-cashflow-decision/references/professional-depth-governance.md",
+    "sha256": "52da6ae0af6e4f782a082812c7c29a2fbb63a7f67f625c4e7598cc6618b19bf1",
+    "duty": "核对原币与结算币、成本批次、成熟退款、贡献利润与现金上限"
+  },
+  "LIFD": {
+    "path": "logistics-inventory-fulfillment-decision/references/professional-depth-governance.md",
+    "sha256": "7ec23f076ee86f43a739fc1b0676b8d6a1861cd51b461293a5bd388469f21234",
+    "duty": "逐日核对可售、预留、到货可靠性及保护库存，不以在途替代现货"
+  },
+  "PLCO": {
+    "path": "platform-store-listing-conversion/references/professional-depth-governance.md",
+    "sha256": "699be5027f9c2ee7ac10a9b4165fc44a3fcfb9e2b2576c692cfac5a88a095bfb",
+    "duty": "按流量结构分层复核转化阻力和试验护栏"
+  },
+  "AAMO": {
+    "path": "advertising-analysis-measurement-optimization/references/professional-depth-governance.md",
+    "sha256": "276833ea5eaae92900c3650891f1df3db838fd011cbd0abd15d4ad2e0a5710a7",
+    "duty": "区分归因与增量、订单成熟窗口、边际投放效率与预算止损"
+  },
+  "CAPM": {
+    "path": "creator-affiliate-partnership-management/references/professional-depth-governance.md",
+    "sha256": "f0282933c0cb23a9c661faa189c7fc3beb46eefa892cf8dd948e34f99fa0cf49",
+    "duty": "拆分固定费、佣金、授权期限和去重增量贡献"
+  },
+  "VLB": {
+    "path": "video-link-breakdown/references/professional-depth-governance.md",
+    "sha256": "a2d7ec06629e7cb3f85b9a5aa6866f769ff83733e5d6b74decc995537c8e6064",
+    "duty": "按时间码核验素材证据和替代解释，缺素材不得臆测"
+  },
+  "MBCM": {
+    "path": "marketing-brand-campaign-management/references/professional-depth-governance.md",
+    "sha256": "ccd2774ed0fcb3b57cc005e523360e35c7a80e0b44d9f247af944fbddc2925c2",
+    "duty": "确认促销分摊、受众重叠、渠道冲突和节奏"
+  },
+  "CIG": {
+    "path": "consumer-insights-customer-growth/references/professional-depth-governance.md",
+    "sha256": "e58326106283ddb873c28c1a8f9e97ed3c1acffb403b7bd0384554b42aec2d89",
+    "duty": "区分退货样本与总体，复购须核验队列窗口"
+  },
+  "COPO": {
+    "path": "cross-domain-operating-posture-orchestration/references/wp00-interface-inventory.md",
+    "sha256": "b84ebe9761f6ac164619280167a6ee83ae62ef5dd45830722b2eb09b2eab48b0",
+    "duty": "只消费已批准且版本有效的专业结果，列冲突、依赖和恢复条件"
+  },
+  "ECAE": {
+    "path": "experiment-causal-assessment/references/professional-depth-governance.md",
+    "sha256": "7ccd993a69543789d13870f715baeb2ab7bcaa18322696125f9f2390153d51a2",
+    "duty": "检查随机化、流失、污染、样本量与区间，识别失败不得认定增量"
+  },
+  "LCCA": {
+    "path": "localization-country-calibration/references/charter-sovereignty-and-terminology.md",
+    "sha256": "58b0a9d1d0cdbefe9c38764585230302c1a857c8824d3e9405cfc8dd54f61f01",
+    "duty": "先校准市场基准、适用窗口和可迁移性"
+  }
+}

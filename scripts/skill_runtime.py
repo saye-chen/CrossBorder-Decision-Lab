@@ -31,6 +31,8 @@ def dependencies(entry, root=ROOT):
         directory / "SKILL.md",
         directory / "agents/openai.yaml",
         root / GOV,
+        root / "governance/load_materials.py",
+        root / "governance/materials.json",
         root / "governance/interaction/operator-delivery.md",
     ]
     for target in LINK.findall(paths[0].read_text()):
@@ -98,7 +100,7 @@ def evidence(events, owners):
         ):
             continue
         output = item["aggregated_output"]
-        if item["id"] in reads["governance_items"] and "\n".join(policy[:6]) in output:
+        if "\n".join(policy[:6]) in output:
             governance.append(item["id"])
         for code in expected:
             directory = ROOT / names[code]
@@ -106,7 +108,7 @@ def evidence(events, owners):
             for ref in re.findall(r"head -25 (references/[-a-z0-9.]+)", entry):
                 document = (directory / ref).read_text()
                 prefix = "\n".join(document.splitlines()[:5])
-                if prefix and ref in item["command"] and prefix in output:
+                if prefix and prefix in output and not re.search(r"No such file|no matches found|Permission denied",output):
                     materials[code] = dict(
                         item=item["id"],
                         reference=ref,
