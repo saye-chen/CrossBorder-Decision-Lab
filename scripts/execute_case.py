@@ -4,9 +4,14 @@ import json, sys, math
 from pathlib import Path
 from run_starter import TASKS, run, digest
 from ledger_evidence import cost_book, integer, check
-from skill_runtime import required_entries
+from skill_runtime import required_entries, ROOT
+from second_pass import verify
+from ledger_evidence import positive_rate, round_unit
+from decimal import Decimal
+from datetime import date
 
 OWNERS = {
+    "fx-settlement": ["PPFC", "SPPQ"],
     "refund": ["PPFC"],
     "unit": ["PPFC"],
     "lots": ["PPFC", "SPPQ"],
@@ -25,11 +30,54 @@ def evaluate(task, d):
             str(result.get("errors", "missing or invalid inputs")),
         )
         return result
+    if task == "fx-settlement":
+        check(
+            set(d)
+            == set("currency booked cutoff invoice_minor booking_rate payments".split())
+            and d["currency"] in ("CNY", "EUR", "GBP")
+            and isinstance(d["payments"], list),
+            "foreign payable",
+        )
+        start, end = map(date.fromisoformat, (d["booked"], d["cutoff"]))
+        outstanding = integer(d["invoice_minor"])
+        check(start <= end and outstanding > 0, "invoice")
+        rate = positive_rate(d["booking_rate"])
+        book = round_unit(Decimal(outstanding) / rate)
+        cash = {}
+        seen = set()
+        for row in d["payments"]:
+            check(
+                set(row) == {"id", "date", "rate", "amount_minor"}
+                and isinstance(row["id"], str)
+                and row["id"].strip() == row["id"]
+                and row["id"]
+                and row["id"] not in seen,
+                "payment identity",
+            )
+            seen.add(row["id"])
+            when = date.fromisoformat(row["date"])
+            amount = integer(row["amount_minor"])
+            check(start <= when <= end and 0 < amount <= outstanding, "payment scope")
+            outstanding -= amount
+            month = when.isoformat()[:7]
+            cash[month] = cash.get(month, 0) + round_unit(
+                Decimal(amount) / positive_rate(row["rate"])
+            )
+        remaining = round_unit(Decimal(outstanding) / rate)
+        return dict(
+            book_minor=book,
+            cash_by_month=cash,
+            open_source_minor=outstanding,
+            open_book_minor=remaining,
+            fx_loss_minor=sum(cash.values()) - (book - remaining),
+        )
     if task == "refund":
-        from datetime import date
 
         check(
             set(d) == {"order", "sold", "paid_minor", "cutoff", "events"}
+            and isinstance(d["events"], list)
+            and isinstance(d["order"], str)
+            and d["order"].strip() == d["order"]
             and d["order"],
             "refund scope",
         )
@@ -42,6 +90,8 @@ def evaluate(task, d):
         for event in d["events"]:
             check(
                 set(event) == {"id", "order", "date", "amount_minor"}
+                and isinstance(event["id"], str)
+                and event["id"].strip() == event["id"]
                 and event["id"]
                 and event["id"] not in seen
                 and event["order"] == d["order"],
@@ -49,7 +99,7 @@ def evaluate(task, d):
             )
             seen.add(event["id"])
             check(sold <= date.fromisoformat(event["date"]) <= end, "refund window")
-            month = event["date"][:7]
+            month = date.fromisoformat(event["date"]).isoformat()[:7]
             amount = integer(event["amount_minor"])
             months[month] = months.get(month, 0) + amount
             remaining -= amount
@@ -142,17 +192,24 @@ def receipt(case):
     check(
         set(case) == {"task", "payload", "id", "synthetic"}
         and case["synthetic"] is True
-        and case["id"]
+        and isinstance(case["payload"], dict)
+        and isinstance(case["id"], str)
+        and case["id"].strip()
         and task in OWNERS,
         "scope",
     )
     value = evaluate(task, case["payload"])
     files = [
         Path(__file__),
+        Path(__file__).with_name("second_pass.py"),
+        Path(__file__).with_name("skill_runtime.py"),
         Path(__file__).with_name("ledger_evidence.py"),
         Path(__file__).with_name("run_starter.py"),
     ]
+    if task in TASKS:
+        files.append(ROOT / TASKS[task][0])
     return dict(
+        cross_checked=verify(task, case["payload"], value),
         status="review_required",
         task=task,
         owners=sorted(required_entries(OWNERS[task])),
@@ -174,10 +231,35 @@ def unique(pairs):
     return dict(pairs)
 
 
+def save(path, data):
+    """Publish only a complete receipt, without replacing existing evidence."""
+    import os
+    import tempfile
+
+    raw = json.dumps(data, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+    if ROOT in path.resolve().parents:
+        raise ValueError("store evidence outside the checkout")
+    fd, pending = tempfile.mkstemp(prefix=".receipt-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+        # The temporary file lives on the same filesystem; linking is exclusive.
+        os.link(pending, path)
+    finally:
+        os.unlink(pending)
+
+
 if __name__ == "__main__":
     try:
         case = json.loads(Path(sys.argv[1]).read_text(), object_pairs_hook=unique)
-        print(json.dumps(receipt(case), ensure_ascii=False, allow_nan=False))
+        record = receipt(case)
+        if len(sys.argv) > 2:
+            if len(sys.argv) != 4 or sys.argv[2] != "--save":
+                raise ValueError("expected --save NEW_FILE")
+            save(Path(sys.argv[3]), dict(case=case, receipt=record))
+        print(json.dumps(record, ensure_ascii=False, allow_nan=False))
     except (
         ValueError,
         KeyError,

@@ -89,7 +89,7 @@
   "external_write": false,
   "fail_closed_semantic_failures": [],
   "next_state": "evidence_incomplete_or_nonproduction",
-  "package_hash": "7379d7906c8ecbe85a15b98d392e703589715917c5cd45a3f5f4daad35b02fd5",
+  "package_hash": "db56cdeaf23d28f882dbc4433efa63b8bd425450e43d75321565904bfebe4ff8",
   "producer_self_acceptance_forbidden": true,
   "rollback_drill_pass": true,
   "run_class": "fixture_non_production",

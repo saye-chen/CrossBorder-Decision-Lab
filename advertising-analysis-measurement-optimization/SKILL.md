@@ -5,7 +5,9 @@ description: 默认用中文执行专家级跨境广告分析、测量与优化�
 
 # 跨境广告分析、测量与优化
 
-**首步必做** 从本入口所在目录执行 `cd -P 'DIR' && python3 -B ../governance/load_materials.py AAMO`。DIR 换成实际目录。联合判断先读各主责 SKILL.md，命令一次列齐代号（广告 AAMO、利润 PPFC、库存 LIFD、因果 ECAE，自动补 COPO）。保留完整输出，不裁剪或猜文件名。逐域列依据、限制、结论，再按任务补读细则。若工作区有 case.json，先记住其绝对路径，执行 `python3 -B ../scripts/execute_case.py 绝对路径` 核算并检查回执，失败不得编造。仅编辑不调用。
+**有 case.json 的合成核算** 先读取输入。用真实入口目录替换 DIR，分两次独立运行，保留完整输出。① `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../scripts/execute_case.py "$f"`。② 在原工作区执行 `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../governance/load_materials.py --entry SKILL.md --case "$f" --question '业务问题原文'`，替换原文，安全传参。自动读取各域入口工作流和首读全文，核对职责并补充遗漏代号。未见 END MATERIALS 则按域单独重读。核算被拒时说明缺口，严禁审批。
+
+**首步必做** 从本入口所在目录执行 `cd -P 'DIR' && python3 -B ../governance/load_materials.py AAMO`。DIR 换成实际目录。联合判断先读各主责 SKILL.md，命令一次列齐代号（广告 AAMO、利润 PPFC、库存 LIFD、因果 ECAE，自动补 COPO）。保留完整输出，不裁剪或猜文件名。逐域列依据、限制、结论，再按任务补读细则。仅编辑不调用。
 
 加载器不可用时才按本域路径恢复，读完全文并报告缺口。
 
