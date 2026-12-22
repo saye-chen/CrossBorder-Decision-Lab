@@ -99,6 +99,14 @@ COPY_ONLY = re.compile(
 )
 
 
+# Bare negative requests must occupy the entire clause. A question about
+# not reviewing something, or a shortfall, still needs that domain.
+SHORT_EXCLUSION = re.compile(
+    r"^\s*(?:本次|这次|此次)?\s*不(?:再|另)?(?:分析|讨论|评估|核对|复核|研究|考虑|审查)\s*$"
+)
+SUBJECT_END = re.compile(r"^\s*(?:的)?(?:情况|部分|问题|策略|建议|数据|表现|风险)?\s*$")
+
+
 def business_signals(question):
     """Return bounded business hints, honoring a narrow set of explicit exclusions."""
     found, excluded = {}, set()
@@ -112,6 +120,7 @@ def business_signals(question):
                 before, after = clause[: match.start()], clause[match.end() :]
                 if not CONDITIONAL.search(before) and (
                     (excluded_scope and match.start() >= excluded_scope.end())
+                    or (SHORT_EXCLUSION.fullmatch(before) and SUBJECT_END.fullmatch(after))
                     or BEFORE.search(before)
                     or (SOFT_BEFORE.search(before) and ADVICE_AFTER.match(after))
                     or OUT_OF_SCOPE_AFTER.match(after)

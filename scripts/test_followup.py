@@ -170,6 +170,7 @@ class Followup(unittest.TestCase):
                         ),
                     )
                 )
+            events.reverse()  # full materials before calculation
             observed = coverage(events, codes, case)
             rows = {
                 k: dict(
@@ -226,6 +227,8 @@ class Followup(unittest.TestCase):
                 rows["AAMO"] = dict(old, **change)
                 self.assertEqual(run(i), "blocked")
                 rows["AAMO"] = old
+            events.reverse()
+            self.assertEqual(run(10), "blocked")
             events.pop()
             self.assertEqual(run(9), "blocked")
 
@@ -259,6 +262,7 @@ class Followup(unittest.TestCase):
                 ))
                 for script, args in commands
             ]
+            events.reverse()
             observed = coverage(events, route["materials"], case)
             result = receipt(case)["result"]
             rows = {
@@ -283,10 +287,10 @@ class Followup(unittest.TestCase):
             extra = dict(rows, SPPQ=rows["PPFC"])
             self.assertIn("scope", run(1, conclusions=extra)["issues"])
             missing_material = packet(route["materials"])[context_only].split("\n", 2)[2]
-            shortened = dict(events[1]["item"])
+            shortened = dict(events[0]["item"])
             self.assertIn(missing_material, shortened["aggregated_output"])
             shortened["aggregated_output"] = shortened["aggregated_output"].replace(missing_material, "")
-            trace = [events[0], dict(events[1], item=shortened)]
+            trace = [dict(events[0], item=shortened), events[1]]
             self.assertIn("materials", run(2, trace=trace)["issues"])
             missing_owner = {k: v for k, v in rows.items() if k != "LTMA"}
             self.assertIn("scope", run(3, conclusions=missing_owner)["issues"])

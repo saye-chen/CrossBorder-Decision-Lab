@@ -8,6 +8,7 @@ from execute_case import receipt, OWNERS
 
 sys.path.insert(0, str(ROOT / "governance"))
 from load_materials import packet, catalog, source
+from method_reading import passages
 from domain_plan import WORK, chapter, dispatch
 from execute_case import save
 
@@ -60,7 +61,7 @@ def inventory():
             ),
             scripts=sorted(
                 str(p.relative_to(ROOT)) for p in (root / "scripts").rglob("*.py")
-            )
+            ),
         )
         row = rows[code]
         row["assets"] = [identify(rel) for rel in row["documents"] + row["scripts"]]
@@ -83,6 +84,8 @@ def coverage(events, owners, case=None):
     partial = set()
     errors = []
     proof = []
+    specialized = passages(case["task"], sorted(codes)) if case else {}
+    deep = {}
     for event in events:
         i = event.get("item", {})
         if (
@@ -97,6 +100,9 @@ def coverage(events, owners, case=None):
         ):
             errors.append(i["id"])
             continue
+        for code, section in specialized.items():
+            if section in text:
+                deep.setdefault(code, dict(event=i["id"], content=digest(section)))
         for code, method in methods.items():
             if method in text:
                 # A later reread must not move the first complete, pinned proof.
@@ -131,6 +137,7 @@ def coverage(events, owners, case=None):
     return dict(
         full=seen,
         methods=applied,
+        specialized=deep,
         partial=sorted(partial - seen.keys()),
         missing=sorted(parts.keys() - seen.keys()),
         warnings=errors,
@@ -201,15 +208,19 @@ def _coordination_proof(copo, proof, scope_ref, cycle_id, now):
     if any(owner not in deps or not set(deps[owner]) <= owners for owner in owners):
         raise ValueError("upstream dependencies unresolved in authoritative route")
     if any(
-        not isinstance(row, dict) or set(row) != {"conclusion_ref", "summary", "claims"}
+        not isinstance(row, dict)
+        or set(row) != {"conclusion_ref", "summary", "claims"}
         or any(
-            not isinstance(row[key], str) or not row[key].strip()
+            not isinstance(row[key], str)
+            or not row[key].strip()
             or row[key] != row[key].strip()
             for key in ("conclusion_ref", "summary")
         )
         or not isinstance(row["claims"], dict)
         or any(
-            not isinstance(claim, str) or not claim.strip() or claim != claim.strip()
+            not isinstance(claim, str)
+            or not claim.strip()
+            or claim != claim.strip()
             or type(value) not in (bool, str, int, float)
             for claim, value in row["claims"].items()
         )
@@ -220,7 +231,9 @@ def _coordination_proof(copo, proof, scope_ref, cycle_id, now):
     if len(set(refs.values())) != len(refs):
         raise ValueError("duplicate upstream conclusion ref")
     request_ref = coordination_reference(scope, route, conclusions)
-    entries = copo.validate_trusted_ledger(proof["trusted_ledger"], cycle_id, scope_ref, now)
+    entries = copo.validate_trusted_ledger(
+        proof["trusted_ledger"], cycle_id, scope_ref, now
+    )
     verified, receipt_ids = set(), set()
     for row in receipts:
         if not isinstance(row, dict):
@@ -229,8 +242,11 @@ def _coordination_proof(copo, proof, scope_ref, cycle_id, now):
         entry = entries.get(owner)
         receipt_id = row.get("receipt_id")
         if (
-            owner not in owners or owner in verified or not entry
-            or receipt_id in receipt_ids or row.get("request_ref") != request_ref
+            owner not in owners
+            or owner in verified
+            or not entry
+            or receipt_id in receipt_ids
+            or row.get("request_ref") != request_ref
             or row.get("packet_version") != entry["packet_version"]
         ):
             raise ValueError("receipt does not uniquely bind this request and owner")
@@ -313,7 +329,8 @@ def coordination_review(events, proof=None, *, scope_ref=None, cycle_id=None, no
     )
     if not materials_ok:
         out["issues"].append(
-            "copo_material_events_invalid" if event_error
+            "copo_material_events_invalid"
+            if event_error
             else "copo_material_or_workflow_incomplete"
         )
     if proof is None:
@@ -409,10 +426,42 @@ def handoff(case, question, scope, version, events, results, limits, target, ext
     observed = coverage(events, codes, case)
     gate = review(route["owners"], scope, observed, results, case, material_codes=codes)
     issues = gate["issues"]
+    if set(observed["specialized"]) != set(codes):
+        issues.append("specialized")
+    # Resolve event order from the actual transcript, never from lexical item IDs.
+    ids = [
+        e["item"]["id"]
+        for e in events
+        if e.get("type") == "item.completed"
+        and e.get("item", {}).get("type") == "command_execution"
+    ]
+    order = {key: i for i, key in enumerate(ids)}
+    if len(order) != len(ids) or any(
+        not isinstance(k, str) or not k.strip() for k in ids
+    ):
+        issues.append("event_identity")
+    reads = [
+        row["event"]
+        for part in ("full", "methods", "specialized")
+        for code, row in observed[part].items()
+        if part != "methods" or code in route["owners"]
+    ]
+    last = max((order[k[-1] if isinstance(k, list) else k] for k in reads), default=-1)
+    if not any(order[k] > last for k in observed["calculation"]):
+        issues.append("recompute_after_read")
+    if (
+        not isinstance(version, str)
+        or not version.strip()
+        or not isinstance(scope, str)
+        or not scope.strip()
+    ):
+        issues.append("identity")
     calc = receipt(case)
     metrics = calc["result"].get("metrics", calc["result"])
     if metrics.get("decision") == "blocked" or metrics.get("status") == "provisional":
         issues.append("model_hold")
+    if metrics.get("decision_hint") == "STOP":
+        issues.append("margin_hold")
     if metrics.get("first_below_floor") is not None:
         issues.append("stockout_risk")
     for code in route["owners"]:

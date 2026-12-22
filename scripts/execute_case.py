@@ -11,6 +11,8 @@ from decimal import Decimal
 from datetime import date
 
 OWNERS = {
+    "fx-forward": ["PPFC"],
+    "cluster-test": ["ECAE"],
     "fx-settlement": ["PPFC", "SPPQ"],
     "refund": ["PPFC"],
     "unit": ["PPFC"],
@@ -22,6 +24,10 @@ OWNERS = {
 
 
 def evaluate(task, d):
+    if task in ("fx-forward", "cluster-test"):
+        from scenario_models import payable, cluster
+
+        return payable(d) if task == "fx-forward" else cluster(d)
     if task in TASKS:
         check(d["source_class"] == "synthetic_fixture", "only synthetic")
         result = run(task, d)
@@ -72,7 +78,6 @@ def evaluate(task, d):
             fx_loss_minor=sum(cash.values()) - (book - remaining),
         )
     if task == "refund":
-
         check(
             set(d) == {"order", "sold", "paid_minor", "cutoff", "events"}
             and isinstance(d["events"], list)
@@ -201,6 +206,7 @@ def receipt(case):
     value = evaluate(task, case["payload"])
     files = [
         Path(__file__),
+        Path(__file__).with_name("scenario_models.py"),
         Path(__file__).with_name("second_pass.py"),
         Path(__file__).with_name("skill_runtime.py"),
         Path(__file__).with_name("ledger_evidence.py"),
@@ -255,6 +261,16 @@ if __name__ == "__main__":
     try:
         case = json.loads(Path(sys.argv[1]).read_text(), object_pairs_hook=unique)
         record = receipt(case)
+        if len(sys.argv) == 5 and sys.argv[2] == "--delay":
+            from prepare_session import delay_bounds
+
+            print(
+                json.dumps(
+                    delay_bounds(case, int(sys.argv[3]), int(sys.argv[4])),
+                    ensure_ascii=False,
+                )
+            )
+            sys.exit(0)
         if len(sys.argv) > 2:
             if len(sys.argv) != 4 or sys.argv[2] != "--save":
                 raise ValueError("expected --save NEW_FILE")

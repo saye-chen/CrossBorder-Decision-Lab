@@ -160,3 +160,5 @@ python3 scripts/validate_synthetic_boundaries.py
 | 14x | ✓ | 全仓审计 19/19、其余发布命令 103/103。独立会话和回执复核，匿名页面 126 条主测可离线导出及恢复。未取得独立专业评分。 |
 
 后续逐项进展见[第 15 轮专业执行与核销](professional-followup.md)。以上第 14 轮数字保留为历史基线。
+
+第 16 轮的运行步骤与验收边界见[专业执行验收](professional-acceptance.md)。

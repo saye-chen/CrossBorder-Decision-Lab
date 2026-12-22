@@ -1,11 +1,16 @@
 ---
 name: cross-domain-operating-posture-orchestration
-description: 默认用中文编排跨境经营中的多域诊断、冲突升级、经营姿态合成、依赖排序与持续复盘。当问题同时涉及两个以上专业域，或用户要求判断增长、利润、扩张、收缩、恢复和退出的联合经营动作时使用。只消费各专业 owner 已批准且带版本的结论与资源边界，不裁决专业结论、不批准资本、不替代 D01-D13、F01/F02 或 ERDG，也不执行外部写入。
+description: 先单独读取 case.json（若有），不得同时预读本入口。只负责联合决策和既有结论编排。“各域依据”是输出格式，不构成跨域任务。退款、销售队列、单件保本、汇兑仅涉及财务时只打开 pricing-profit-finance-cashflow-decision。默认用中文编排跨境经营中的多域诊断、冲突升级、经营姿态合成、依赖排序与持续复盘。当问题同时涉及两个以上专业域，或用户要求判断增长、利润、扩张、收缩、恢复和退出的联合经营动作时使用。只消费各专业 owner 已批准且带版本的结论与资源边界，不裁决专业结论、不批准资本、不替代 D01-D13、F01/F02 或 ERDG，也不执行外部写入。
 ---
 
 # 跨域经营姿态与决策编排
 
-**有 case.json 的合成核算** 先读取输入。用真实入口目录替换 DIR，分两次独立运行，保留完整输出。① `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../scripts/execute_case.py "$f"`。② 在原工作区执行 `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../governance/load_materials.py --entry SKILL.md --case "$f" --question '业务问题原文'`，替换原文，安全传参。自动读取各域入口工作流和首读全文，核对职责并补充遗漏代号。未见 END MATERIALS 则按域单独重读。核算被拒时说明缺口，严禁审批。
+**有 case.json 的合成核算** 读取文件后从原工作区分两次独立运行，DIR 替换为本入口目录。先读全各域依据再核算原表，均直接显示全文，不重定向、不截取。
+
+1. `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../governance/load_materials.py --entry SKILL.md --case "$f" --question '业务问题原文'`。原文安全传参。按返回的 owners 分工，材料提供方不代决。未见 END MATERIALS 或输出被截断，追加 `--only 域代号` 逐域重读，必要时分 --layer core 和 --layer deep 两次读，仍缺则暂停。
+2. `f="$PWD/case.json"; cd -P 'DIR' && python3 -B ../scripts/execute_case.py "$f" --save "$f.receipt.json"`。已有文件改用新名。补货新增延期天数和现金件数上限时另将 --save 及路径换成 `--delay 天数 件数` 复算。限制情景不替代原表，不把上限当建议量。逐域交代方法、反证、约束和恢复条件，缺结论或内层阻断则暂停。只读试算不批准动作。
+
+**即使只排序或缺签署文件，也先读编排依据再索取材料。** 单域核算或仅区分两个会计口径无需启动联合编排。
 
 **首步必做** 从本入口所在目录执行 `cd -P 'DIR' && python3 -B ../governance/load_materials.py COPO`。DIR 换成实际目录。联合判断先读各主责 SKILL.md，命令一次列齐代号（广告 AAMO、利润 PPFC、库存 LIFD、因果 ECAE，自动补 COPO）。保留完整输出，不裁剪或猜文件名。逐域列依据、限制、结论，再按任务补读细则。仅编辑不调用。
 
