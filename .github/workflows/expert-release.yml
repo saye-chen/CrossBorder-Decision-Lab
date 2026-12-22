@@ -149,6 +149,9 @@ jobs:
           python3 scripts/test_decision_upgrade.py
           python3 scripts/test_skill_runtime.py
           python3 scripts/test_professional_review.py
+          python3 scripts/test_followup.py
+          python3 scripts/test_session_bundle.py
+          python3 scripts/test_acceptance.py
           python3 scripts/test_stress_regression.py
           python3 scripts/test_report_contracts.py
       - name: Reject whitespace errors

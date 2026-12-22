@@ -1,40 +1,113 @@
 """Read pinned professional sources from the physical checkout. No shell or network."""
+
 import json, hashlib, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICY = 'governance/interaction/interaction-governance.md'
+POLICY = "governance/interaction/interaction-governance.md"
+
 
 def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
+
 def catalog():
-    return json.loads((ROOT/'governance/materials.json').read_text())
+    return json.loads((ROOT / "governance/materials.json").read_text())
+
 
 def source(rel):
-    p=(ROOT/rel).resolve(strict=True)
-    if p.relative_to(ROOT).as_posix()!=rel or not p.is_file():
+    for attempt in range(3):
+        try:
+            return read_source(rel)
+        except OSError as exc:
+            print(f"read failure {attempt + 1}/3 {rel}: {exc}", file=sys.stderr)
+            if attempt == 2:
+                raise
+
+
+def read_source(rel):
+    p = (ROOT / rel).resolve(strict=True)
+    if p.relative_to(ROOT).as_posix() != rel or not p.is_file():
         raise ValueError(rel)
-    text=p.read_text(encoding='utf-8').strip()
-    if not text: raise ValueError(rel)
+    text = p.read_text(encoding="utf-8").strip()
+    if not text:
+        raise ValueError(rel)
     return text
 
+
 def plan(codes):
-    owners=set(codes)
-    if not owners or owners-set(catalog()) or len(codes)!=len(owners):
-        raise ValueError('declare distinct registered owners')
-    if len(owners-{'COPO','ECAE','LCCA'})>1: owners.add('COPO')
+    owners = set(codes)
+    if not owners or owners - set(catalog()) or len(codes) != len(owners):
+        raise ValueError("declare distinct registered owners")
+    if len(owners - {"COPO", "ECAE", "LCCA"}) > 1:
+        owners.add("COPO")
     return sorted(owners)
 
+
 def packet(codes):
-    entries=catalog()
-    parts={'policy':source(POLICY)}
+    entries = catalog()
+    parts = {"policy": source(POLICY)}
     for code in plan(codes):
-        spec=entries[code]
-        body=source(spec['path'])
-        if digest(body)!=spec['sha256']: raise ValueError('material drift: '+code)
-        parts[code]=code+' '+spec['path']+' '+spec['sha256']+'\n'+spec['duty']+'\n'+body
+        spec = entries[code]
+        body = source(spec["path"])
+        if digest(body) != spec["sha256"]:
+            raise ValueError("material drift: " + code)
+        parts[code] = (
+            code
+            + " "
+            + spec["path"]
+            + " "
+            + spec["sha256"]
+            + "\n"
+            + spec["duty"]
+            + "\n"
+            + body
+        )
     return parts
 
-if __name__=='__main__':
-    print('\n\n'.join(packet(sys.argv[1:]).values()))
+
+def main(args):
+    if "--case" not in args:
+        print("\n\n".join(packet(args).values()))
+        return
+    import argparse
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from execute_case import OWNERS, unique
+    from domain_plan import dispatch, chapter
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--case", type=Path, required=True)
+    parser.add_argument("--question", required=True)
+    parser.add_argument("--entry", required=True, choices=["SKILL.md"])
+    parser.add_argument("--layer", choices=("all", "core", "deep"), default="all")
+    parser.add_argument("--only")
+    parser.add_argument("extra", nargs="*")
+    opt = parser.parse_args(args)
+    case = json.loads(opt.case.read_text(), object_pairs_hook=unique)
+    task = case["task"]
+    if case.get("synthetic") is not True or task not in OWNERS:
+        raise ValueError("unsupported synthetic task")
+    route = dispatch(task, opt.question, OWNERS[task], opt.extra)
+    from method_reading import passages
+
+    codes = route["materials"]
+    if opt.only:
+        if opt.only not in codes:
+            raise ValueError("unassigned material")
+        codes = [opt.only]
+    sections = []
+    if opt.layer != "deep":
+        sections.extend(
+            chapter(code, opt.entry) for code in codes if code in route["owners"]
+        )
+        sections.extend(packet(codes).values())
+    if opt.layer != "core":
+        sections.extend(passages(task, codes).values())
+    print(json.dumps(route, ensure_ascii=False))
+    print("\n\n".join(sections))
+    print("END MATERIALS", digest("\n".join(sections)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
