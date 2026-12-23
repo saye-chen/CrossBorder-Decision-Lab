@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="421" viewBox="0 0 324 421">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="458" viewBox="0 0 324 458">
 <title>Operating data</title>
-<rect width="324" height="421" rx="13" fill="#102e47"/>
+<rect width="324" height="458" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">03   /   Operating data</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -23,5 +23,7 @@
 <text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">Calculate costs and revenue.</text>
 <text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Review contribution, cash</text>
 <text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">trough and lost sales.</text>
+<path d="M16 421h292" stroke="#497289"/>
+<text x="16" y="445" fill="#9ed6ec" font-size="16">↓  Full diagram below · Tap + to zoom</text>
 </g>
 </svg>

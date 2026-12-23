@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="507" viewBox="0 0 324 507">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="544" viewBox="0 0 324 544">
 <title>Domain handoffs</title>
-<rect width="324" height="507" rx="13" fill="#102e47"/>
+<rect width="324" height="544" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">01   /   Domain handoffs</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -28,5 +28,7 @@
 <text x="35" y="437" fill="#e0eef8" font-size="18" font-weight="400">ERDG governs evidence.</text>
 <text x="35" y="461" fill="#e0eef8" font-size="18" font-weight="400">ECAE checks causal claims.</text>
 <text x="35" y="485" fill="#e0eef8" font-size="18" font-weight="400">LCCA checks local fit.</text>
+<path d="M16 507h292" stroke="#497289"/>
+<text x="16" y="531" fill="#9ed6ec" font-size="16">↓  Full diagram below · Tap + to zoom</text>
 </g>
 </svg>

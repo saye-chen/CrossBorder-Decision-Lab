@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="373" viewBox="0 0 324 373">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="410" viewBox="0 0 324 410">
 <title>经营核算</title>
-<rect width="324" height="373" rx="13" fill="#102e47"/>
+<rect width="324" height="410" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">03   /   经营核算</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -21,5 +21,7 @@
 <text x="35" y="303" fill="#88e6d7" font-size="18" font-weight="700">核对通过后计算</text>
 <text x="35" y="327" fill="#e0eef8" font-size="18" font-weight="400">核算成本、净收入与费用</text>
 <text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">复核贡献、现金谷底和失销</text>
+<path d="M16 373h292" stroke="#497289"/>
+<text x="16" y="397" fill="#9ed6ec" font-size="16">↓  下方为完整交互图，点 + 放大</text>
 </g>
 </svg>

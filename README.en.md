@@ -31,6 +31,7 @@ Under stress, base contribution falls to **−754.25 USD**. Half spend and organ
 ## System Architecture
 ### Professional capability architecture
 Solid arrows show primary handoffs. Dotted arrows show constraints and feedback. Creator samples consume inventory, which can limit ad scaling.
+
 <picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/domains.en.svg"><img src="guides/assets/mobile/rule.svg" alt="COPO routes the question · Check rivals, customers, · cash and market access. · Investment and product · CIDM sets spending limits. · PIPM defines the product. · Supply and fulfillment · SPPQ checks capacity and · quality. LIFD checks stock. · Marketing and growth · Reserve samples before ads. · Recheck profit after refunds. · Shared checks · ERDG governs evidence. · ECAE checks causal claims. · LCCA checks local fit."></picture>
 ```mermaid
 flowchart LR
@@ -75,10 +76,10 @@ flowchart LR
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class COPO,ERDG control
 ```
-
 The fourteen professional capabilities plus ECAE, LCCA, and ERDG are within the current controlled-pilot scope. Each professional capability retains decision sovereignty. ECAE governs causal and incremental claim eligibility; LCCA governs localization scope, dynamic-fact freshness, comparability, and transferability ceilings; COPO orchestrates owner-approved conclusions and dependency order. None may override professional conclusions, approve capital outside its authority, or write externally.
 ### Continuous operating decision loop
 G0 checks evidence. G2 joins product, supply, economics and access checks. G5 traces affected decisions. A blocking condition at any stage takes precedence over the remaining path.
+
 <picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/cycle.en.svg"><img src="guides/assets/mobile/rule.svg" alt="G0  Check evidence · List gaps and limit analysis · if evidence is incomplete. · Set limits · Define budget and exit rules, · then product requirements. · G2  Joint review · Check supply, product, costs · and access. Pause affected · actions pending clearance. · Fulfillment and ads · Isolate affected lots. Recheck · stock and ad assumptions. · G5  Replay results · Revisit affected decisions. · Expand, hold, cut or exit."></picture>
 ```mermaid
 sequenceDiagram
@@ -142,7 +143,6 @@ sequenceDiagram
     CIDM-->>COPO: Add / hold / reduce / exit
     COPO-->>U: Review status, effective version and next step
 ```
-
 The sequence shows the cross-phase spine only. The five market capabilities retain separate sovereignty and exchange standard packets. The authoritative capability registry is [`governance/domain-architecture-registry.json`](governance/domain-architecture-registry.json). The whole system uses v2 handoffs and Decision Cycle; the old v1 runtime path is retired.
 ### Operating data and calculations
 <picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/data.en.svg"><img src="guides/assets/mobile/rule.svg" alt="Collect records · Orders, payouts, purchases, · stock, ads and cohorts. · Align and verify · Match site, account, SKU, · currency and business day. · Check totals and timing. · Missing or conflicting data · Verify or restrict estimates. · Once verified · Calculate costs and revenue. · Review contribution, cash · trough and lost sales."></picture>
@@ -315,6 +315,7 @@ The system is not tied to a single foundation-model provider. Models can continu
 - Content transfer focuses on reusable mechanisms and test logic rather than copying protected expression.
 ## Featured Capability Update: OSL-v1
 CIDM includes the governed `OSL-v1` opportunity-signal layer. It clean-room reimplements external research ideas as eight deterministic candidate-signal families with multi-source field quality, five composition playbooks, effective-supply/VOC analysis, proof-bound CIDM-to-PLCO handoff, partial-failure DAG execution, R0–R4 recovery, an independent oracle, and 13 source mutations. The layer expands candidate coverage only; it cannot directly change the seven-dimension score, capital posture, or cross-domain sovereignty. The authorized 20-case blind replay, 20-person non-implementer comprehension test, and forward calibration remain open, so this is not a production-maturity claim.
+
 <picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/signals.en.svg"><img src="guides/assets/mobile/rule.svg" alt="Trace evidence · Record source and timing. · Test other explanations. · Build candidates · Cross-check 8 model types. · Group 12 signal types into · 5 playbooks. · CIDM review · Apply 5 gates and 7 criteria. · A veto overrides the score. · Decision and replay · Enter, test, watch or pass. · Freeze affected actions if · evidence expires. Reassess."></picture>
 ```mermaid
 flowchart LR
@@ -337,7 +338,6 @@ flowchart LR
     RECOMPUTE -.next decision cycle.-> ADP
     EXT["External gates remain closed<br/>blind replay · non-implementer test · forward calibration"] -.limits maturity.-> CARD
 ```
-
 The diagram shows how candidate discovery is governed, not a parallel investment-scoring system. Redlines, vetoes, and evidence invalidation take precedence and trigger blocking or recovery; the signal layer cannot approve investment, inventory, page, or advertising actions.
 ## Repository Navigation
 <details><summary>Browse directories, contracts and release tools</summary>

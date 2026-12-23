@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="445" viewBox="0 0 324 445">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="482" viewBox="0 0 324 482">
 <title>Opportunity signals</title>
-<rect width="324" height="445" rx="13" fill="#102e47"/>
+<rect width="324" height="482" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">05   /   Opportunity signals</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -24,5 +24,7 @@
 <text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Enter, test, watch or pass.</text>
 <text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">Freeze affected actions if</text>
 <text x="35" y="423" fill="#e0eef8" font-size="18" font-weight="400">evidence expires. Reassess.</text>
+<path d="M16 445h292" stroke="#497289"/>
+<text x="16" y="469" fill="#9ed6ec" font-size="16">↓  Full diagram below · Tap + to zoom</text>
 </g>
 </svg>

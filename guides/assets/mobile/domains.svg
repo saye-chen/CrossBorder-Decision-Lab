@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="459" viewBox="0 0 324 459">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="496" viewBox="0 0 324 496">
 <title>专业协作</title>
-<rect width="324" height="459" rx="13" fill="#102e47"/>
+<rect width="324" height="496" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">01   /   专业协作</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -26,5 +26,7 @@
 <text x="35" y="389" fill="#88e6d7" font-size="18" font-weight="700">全程复核</text>
 <text x="35" y="413" fill="#e0eef8" font-size="18" font-weight="400">ERDG 治理 · ECAE 因果资格</text>
 <text x="35" y="437" fill="#e0eef8" font-size="18" font-weight="400">LCCA 本地适用性</text>
+<path d="M16 459h292" stroke="#497289"/>
+<text x="16" y="483" fill="#9ed6ec" font-size="16">↓  下方为完整交互图，点 + 放大</text>
 </g>
 </svg>

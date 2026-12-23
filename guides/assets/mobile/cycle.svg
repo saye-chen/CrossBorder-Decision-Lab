@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="483" viewBox="0 0 324 483">
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="520" viewBox="0 0 324 520">
 <title>决策时序</title>
-<rect width="324" height="483" rx="13" fill="#102e47"/>
+<rect width="324" height="520" rx="13" fill="#102e47"/>
 <g font-family="Arial, PingFang SC, sans-serif">
 <text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">02   /   决策时序</text>
 <circle cx="19" cy="63" r="5" fill="#88e6d7"/>
@@ -27,5 +27,7 @@
 <text x="35" y="413" fill="#88e6d7" font-size="18" font-weight="700">G5  复盘与重算</text>
 <text x="35" y="437" fill="#e0eef8" font-size="18" font-weight="400">根据经营结果重算受影响项</text>
 <text x="35" y="461" fill="#e0eef8" font-size="18" font-weight="400">复核追加、维持、收缩或退出</text>
+<path d="M16 483h292" stroke="#497289"/>
+<text x="16" y="507" fill="#9ed6ec" font-size="16">↓  下方为完整交互图，点 + 放大</text>
 </g>
 </svg>
