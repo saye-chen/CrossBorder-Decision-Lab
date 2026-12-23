@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="458" viewBox="0 0 324 458">
+<title>Operating data</title>
+<rect width="324" height="458" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">03   /   Operating data</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">Collect records</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">Orders, payouts, purchases,</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">stock, ads and cohorts.</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">Align and verify</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">Match site, account, SKU,</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">currency and business day.</text>
+<text x="35" y="227" fill="#e0eef8" font-size="18" font-weight="400">Check totals and timing.</text>
+<path d="M19 155V253" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="259" r="5" fill="#ffd296"/>
+<text x="35" y="265" fill="#ffd296" font-size="18" font-weight="700">Missing or conflicting data</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">Verify or restrict estimates.</text>
+<path d="M19 265V315" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="321" r="5" fill="#88e6d7"/>
+<text x="35" y="327" fill="#88e6d7" font-size="18" font-weight="700">Once verified</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">Calculate costs and revenue.</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Review contribution, cash</text>
+<text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">trough and lost sales.</text>
+<path d="M16 421h292" stroke="#497289"/>
+<text x="16" y="445" fill="#9ed6ec" font-size="16">↓  Full diagram below · Tap + to zoom</text>
+</g>
+</svg>

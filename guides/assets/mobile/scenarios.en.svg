@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="520" viewBox="0 0 324 520">
+<title>Scenario review</title>
+<rect width="324" height="520" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">04   /   Scenario review</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">Compare ad plans</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">Full, half or no paid ads.</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">Deduct samples and holds.</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">Check six constraints</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">Cash, stress margin, stock,</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">break-even volume, quality</text>
+<text x="35" y="227" fill="#e0eef8" font-size="18" font-weight="400">and retention.</text>
+<path d="M19 155V253" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="259" r="5" fill="#ffd296"/>
+<text x="35" y="265" fill="#ffd296" font-size="18" font-weight="700">If a check fails</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">Log why, revise and rerun.</text>
+<path d="M19 265V315" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="321" r="5" fill="#88e6d7"/>
+<text x="35" y="327" fill="#88e6d7" font-size="18" font-weight="700">If checks pass</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">Compare gains and lost sales.</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Hold scaling until cleared.</text>
+<path d="M19 327V401" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="407" r="5" fill="#88e6d7"/>
+<text x="35" y="413" fill="#88e6d7" font-size="18" font-weight="700">After clearance</text>
+<text x="35" y="437" fill="#e0eef8" font-size="18" font-weight="400">Owner review is required.</text>
+<text x="35" y="461" fill="#e0eef8" font-size="18" font-weight="400">No automatic action.</text>
+<path d="M16 483h292" stroke="#497289"/>
+<text x="16" y="507" fill="#9ed6ec" font-size="16">↓  Full diagram below · Tap + to zoom</text>
+</g>
+</svg>

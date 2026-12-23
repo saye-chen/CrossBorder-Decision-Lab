@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="458" viewBox="0 0 324 458">
+<title>机会信号</title>
+<rect width="324" height="458" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">05   /   机会信号</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">整理外部证据</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">记录对象、时间窗与来源</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">查找反证与替代解释</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">生成候选信号</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">8 类模型与独立 Oracle 双算</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">形成 12 类信号和 5 类剧本</text>
+<path d="M19 155V229" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="235" r="5" fill="#88e6d7"/>
+<text x="35" y="241" fill="#88e6d7" font-size="18" font-weight="700">CIDM 审核</text>
+<text x="35" y="265" fill="#e0eef8" font-size="18" font-weight="400">检查五道门槛与七维评分</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">红线或否决项直接阻断</text>
+<path d="M19 241V315" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="321" r="5" fill="#88e6d7"/>
+<text x="35" y="327" fill="#88e6d7" font-size="18" font-weight="700">决策卡与回放</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">进入、小测、观察或不进入</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">证据失效时冻结相关动作</text>
+<text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">重算后进入下一决策周期</text>
+<path d="M16 421h292" stroke="#497289"/>
+<text x="16" y="445" fill="#9ed6ec" font-size="16">↓  下方为完整交互图，点 + 放大</text>
+</g>
+</svg>

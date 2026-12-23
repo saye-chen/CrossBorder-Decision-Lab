@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="520" viewBox="0 0 324 520">
+<title>决策时序</title>
+<rect width="324" height="520" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">02   /   决策时序</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">G0  核验证据</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">证据不足时，列出缺口</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">限定还能继续的分析范围</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">确定投入与退出条件</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">先定预算与停止规则</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">再明确产品和供应要求</text>
+<path d="M19 155V229" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="235" r="5" fill="#88e6d7"/>
+<text x="35" y="241" fill="#88e6d7" font-size="18" font-weight="700">G2  联合审查</text>
+<text x="35" y="265" fill="#e0eef8" font-size="18" font-weight="400">产品、供应、经济与准入联审</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">准入待审时暂停相关行动</text>
+<path d="M19 241V315" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="321" r="5" fill="#88e6d7"/>
+<text x="35" y="327" fill="#88e6d7" font-size="18" font-weight="700">履约与投放</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">异常批次先隔离，重算可售量</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">再复核依赖库存的投放计划</text>
+<path d="M19 327V401" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="407" r="5" fill="#88e6d7"/>
+<text x="35" y="413" fill="#88e6d7" font-size="18" font-weight="700">G5  复盘与重算</text>
+<text x="35" y="437" fill="#e0eef8" font-size="18" font-weight="400">根据经营结果重算受影响项</text>
+<text x="35" y="461" fill="#e0eef8" font-size="18" font-weight="400">复核追加、维持、收缩或退出</text>
+<path d="M16 483h292" stroke="#497289"/>
+<text x="16" y="507" fill="#9ed6ec" font-size="16">↓  下方为完整交互图，点 + 放大</text>
+</g>
+</svg>
