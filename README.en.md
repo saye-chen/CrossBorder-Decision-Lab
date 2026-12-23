@@ -147,14 +147,14 @@ The sequence shows the cross-phase spine only. The five market capabilities reta
 ### Operating data and calculations
 ```mermaid
 flowchart LR
-    A["Orders · settlements<br/>Refunds"] --> K["Align account, site<br/>SKU, currency<br/>and business day"]
+    A["Orders<br/>Settlements<br/>Refunds"] --> K["Align account<br/>Site · SKU<br/>Currency<br/>Business day"]
     B["Purchases · FX<br/>Lots · inbound"] --> K
     C["Ads · campaigns<br/>Customer cohorts"] --> K
     K --> D["Check sources<br/>Totals and<br/>maturity windows"]
-    D -->|Ready| F["FIFO or moving average<br/>Net revenue and<br/>expense allocation"]
+    D -->|Ready| F["FIFO or<br/>moving average<br/>Net revenue<br/>Fee allocation"]
     F --> G["Pre/post-ad contribution<br/>Cash trough · lost sales"]
     G --> J["Owner review<br/>and replay"]
-    D -.Gaps or conflicts.-> H["Seek evidence or flag<br/>and limit provisional use"]
+    D -.Gaps or conflicts.-> H["Seek evidence<br/>or flag and limit<br/>provisional use"]
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class D control
 ```
@@ -163,10 +163,10 @@ flowchart LR
 ### Cross-domain constraints and scenarios
 ```mermaid
 flowchart LR
-    A["Full ad spend"] --> B["Deduct samples and<br/>held stock daily<br/>Recalculate contribution<br/>on sellable units"]
+    A["Full ad spend"] --> B["Deduct samples<br/>and holds daily<br/>Recompute<br/>contribution<br/>on sellable units"]
     X["Half ad spend"] --> B
     Y["Organic and<br/>creator traffic only"] --> B
-    B --> D["Check cash, stress margin<br/>and break-even volume<br/>Quality · stock · retention"]
+    B --> D["Cash · stress margin<br/>Break-even volume<br/>Quality · stock<br/>Retention"]
     D -->|Pass| E["Compare contribution<br/>Record lost sales"]
     E --> F["Check market<br/>access"]
     F -->|Confirmed| H["Owner review<br/>No auto-execution"]
