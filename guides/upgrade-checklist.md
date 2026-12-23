@@ -162,3 +162,5 @@ python3 scripts/validate_synthetic_boundaries.py
 后续逐项进展见[第 15 轮专业执行与核销](professional-followup.md)。以上第 14 轮数字保留为历史基线。
 
 第 16 轮的运行步骤与验收边界见[专业执行验收](professional-acceptance.md)。
+
+第 17 轮的退步定位、实际入口与复测见[专业路由与核算审计](route-closure.md)。

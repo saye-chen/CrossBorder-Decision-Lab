@@ -1,6 +1,8 @@
 """Read pinned professional sources from the physical checkout. No shell or network."""
 
-import json, hashlib, sys
+import hashlib
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,17 +75,25 @@ def main(args):
     import argparse
 
     sys.path.insert(0, str(ROOT / "scripts"))
+    from domain_plan import chapter, dispatch
     from execute_case import OWNERS, unique
-    from domain_plan import dispatch, chapter
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", type=Path, required=True)
-    parser.add_argument("--question", required=True)
+    question = parser.add_mutually_exclusive_group(required=True)
+    question.add_argument("--question")
+    question.add_argument("--question-file", type=Path)
     parser.add_argument("--entry", required=True, choices=["SKILL.md"])
     parser.add_argument("--layer", choices=("all", "core", "deep"), default="all")
     parser.add_argument("--only")
     parser.add_argument("extra", nargs="*")
     opt = parser.parse_args(args)
+    if opt.question_file:
+        if opt.question_file.is_symlink() or not opt.question_file.is_file():
+            raise ValueError("local question required")
+        opt.question = opt.question_file.read_text(encoding="utf-8")
+    if not opt.question.strip():
+        raise ValueError("empty question")
     case = json.loads(opt.case.read_text(), object_pairs_hook=unique)
     task = case["task"]
     if case.get("synthetic") is not True or task not in OWNERS:
