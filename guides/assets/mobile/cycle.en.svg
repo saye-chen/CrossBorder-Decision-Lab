@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="507" viewBox="0 0 324 507">
+<title>Decision cycle</title>
+<rect width="324" height="507" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">02   /   Decision cycle</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">G0  Check evidence</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">List gaps and limit analysis</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">if evidence is incomplete.</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">Set limits</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">Define budget and exit rules,</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">then product requirements.</text>
+<path d="M19 155V229" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="235" r="5" fill="#88e6d7"/>
+<text x="35" y="241" fill="#88e6d7" font-size="18" font-weight="700">G2  Joint review</text>
+<text x="35" y="265" fill="#e0eef8" font-size="18" font-weight="400">Check supply, product, costs</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">and access. Pause affected</text>
+<text x="35" y="313" fill="#e0eef8" font-size="18" font-weight="400">actions pending clearance.</text>
+<path d="M19 241V339" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="345" r="5" fill="#88e6d7"/>
+<text x="35" y="351" fill="#88e6d7" font-size="18" font-weight="700">Fulfillment and ads</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Isolate affected lots. Recheck</text>
+<text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">stock and ad assumptions.</text>
+<path d="M19 351V425" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="431" r="5" fill="#88e6d7"/>
+<text x="35" y="437" fill="#88e6d7" font-size="18" font-weight="700">G5  Replay results</text>
+<text x="35" y="461" fill="#e0eef8" font-size="18" font-weight="400">Revisit affected decisions.</text>
+<text x="35" y="485" fill="#e0eef8" font-size="18" font-weight="400">Expand, hold, cut or exit.</text>
+</g>
+</svg>

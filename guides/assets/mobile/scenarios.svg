@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="435" viewBox="0 0 324 435">
+<title>情景推演</title>
+<rect width="324" height="435" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">04   /   情景推演</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">比较三档投放</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">维持投放、减半、仅自然与达人</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">扣除寄样和隔离库存后重算</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">核验六项约束</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">现金、压力利润、保本量</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">质量、库存与留存</text>
+<path d="M19 155V229" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="235" r="5" fill="#ffd296"/>
+<text x="35" y="241" fill="#ffd296" font-size="18" font-weight="700">未通过时重算</text>
+<text x="35" y="265" fill="#e0eef8" font-size="18" font-weight="400">记录原因，调整假设后再测</text>
+<path d="M19 241V291" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="297" r="5" fill="#88e6d7"/>
+<text x="35" y="303" fill="#88e6d7" font-size="18" font-weight="700">通过后核验准入</text>
+<text x="35" y="327" fill="#e0eef8" font-size="18" font-weight="400">比较贡献与失销，准入待审</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">则阻断放量并交专业复核</text>
+<path d="M19 303V377" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="383" r="5" fill="#88e6d7"/>
+<text x="35" y="389" fill="#88e6d7" font-size="18" font-weight="700">准入确认后</text>
+<text x="35" y="413" fill="#e0eef8" font-size="18" font-weight="400">交负责人审核，不自动执行</text>
+</g>
+</svg>

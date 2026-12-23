@@ -1,4 +1,4 @@
-![CrossBorder Decision Lab · 跨境电商全链路经营决策系统](guides/assets/decision-lab.svg)
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/cover.svg"><img src="guides/assets/decision-lab.svg" alt="CrossBorder Decision Lab · 跨境电商全链路经营决策系统"></picture>
 
 [English](README.en.md) · [快速开始](#如何使用) · [BROOK 案例](#brook-联合推演) · [系统结构](#系统结构) · [专业能力](#专业能力) · [验证与边界](#当前能力) · [维护规则](RULES.md)
 
@@ -31,7 +31,7 @@
 ## 系统结构
 ### 专业能力协作架构
 实线展示主要交接，虚线展示跨域约束与反馈。例如，达人寄样先占库存，可履约量会反过来限制广告扩量。
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/domains.svg"><img src="guides/assets/mobile/rule.svg" alt="COPO 分配经营问题 · 竞争、客户、财务与准入并行核查 · 投资与产品 · CIDM 确定投入边界 · PIPM 定义产品规格 · 供应与履约 · SPPQ 核验质量与产能 · LIFD 确认可履约量 · 营销与增长 · 寄样先扣库存，再核定投放量 · 用退款和复购结果复核利润 · 全程复核 · ERDG 治理 · ECAE 因果资格 · LCCA 本地适用性"></picture>
 ```mermaid
 flowchart LR
     U["经营问题 · 事件 · 新证据"] --> COPO["COPO<br/>跨域经营姿态与决策编排"]
@@ -79,7 +79,7 @@ flowchart LR
 十四项专业能力与 ECAE、LCCA、ERDG 均处于当前受控试点范围。各专业能力保留最终专业主权；ECAE 只裁定实验设计、因果/增量 Claim 资格与证据等级，LCCA 只裁定本地化作用域、动态事实新鲜度、可比性和迁移上限；COPO 只负责编排、冲突升级，以及在各 owner 已批准结论和资源边界内合成协同姿态与安排顺序。它们均不越权批准资本、替代专业结论或执行外部写入。
 ### 连续经营决策闭环
 下图展示有条件的主路径。G0 检查证据，G2 联审产品、供应、经济与准入，G5 追踪哪些判断需要重算。任何阶段的阻断都优先于后续行动。
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/cycle.svg"><img src="guides/assets/mobile/rule.svg" alt="G0  核验证据 · 证据不足时，列出缺口 · 限定还能继续的分析范围 · 确定投入与退出条件 · 先定预算与停止规则 · 再明确产品和供应要求 · G2  联合审查 · 产品、供应、经济与准入联审 · 准入待审时暂停相关行动 · 履约与投放 · 异常批次先隔离，重算可售量 · 再复核依赖库存的投放计划 · G5  复盘与重算 · 根据经营结果重算受影响项 · 复核追加、维持、收缩或退出"></picture>
 ```mermaid
 sequenceDiagram
     actor U as 用户/经营事件
@@ -145,6 +145,7 @@ sequenceDiagram
 
 连续时序只展示跨阶段主链；市场能力组中的五项专业能力仍各自拥有主权，并通过标准 Packet 交接。完整能力注册表位于 [`governance/domain-architecture-registry.json`](governance/domain-architecture-registry.json)。全系统统一使用 v2 交接与 Decision Cycle；旧 v1 运行主链已经退役。
 ### 经营数据与专业计算
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/data.svg"><img src="guides/assets/mobile/rule.svg" alt="合并经营记录 · 订单与结算、采购与库存 · 广告与客户队列 · 统一口径并核对来源 · 按账号、站点、SKU、币种 · 和经营日核对总额与成熟窗口 · 缺数或冲突 · 补证或标记暂估，限制用途 · 核对通过后计算 · 核算成本、净收入与费用 · 复核贡献、现金谷底和失销"></picture>
 ```mermaid
 flowchart LR
     A["汇集经营数据"] --> K["统一核算口径"] --> D["核对数据"]
@@ -167,6 +168,7 @@ flowchart LR
 
 [四表对账](guides/decision-validation.md)可以检查算术一致性。追溯到批次、促销、汇率和归因还需[来源台账](guides/stress-audit.md)。平台连接器目前仅定义合同，真实导出需逐版本验证。
 ### 跨域经营约束与情景推演
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/scenarios.svg"><img src="guides/assets/mobile/rule.svg" alt="比较三档投放 · 维持投放、减半、仅自然与达人 · 扣除寄样和隔离库存后重算 · 核验六项约束 · 现金、压力利润、保本量 · 质量、库存与留存 · 未通过时重算 · 记录原因，调整假设后再测 · 通过后核验准入 · 比较贡献与失销，准入待审 · 则阻断放量并交专业复核 · 准入确认后 · 交负责人审核，不自动执行"></picture>
 ```mermaid
 flowchart LR
     A["比较三档投放"] --> B["按可售量重算"] --> D["核验经营约束"]
@@ -191,12 +193,12 @@ flowchart LR
 
 BROOK 回归将各域结果、门槛和版本绑定到同一请求。替换专业结果后，旧回执会失效。临时密钥仅验证该流程，不能证明已获得独立审批。
 ## 专业能力
-按“需要做什么决策”选择主 Skill。每个 Skill 的平台覆盖、专业模型、执行流程、输入输出和失败边界，请进入对应目录查看。
+按“需要做什么决策”选择主 Skill。每个 Skill 的平台覆盖、专业模型、执行流程、输入输出和失败边界，可点下方缩写查看。窄屏上可左右滑动表格。
 
-- **机会与产品** · CIDM · CIM · PIPM
-- **供应与准入** · SPPQ · LTMA · LIFD
-- **营销与增长** · MBCM · VLB · CAPM · PLCO · AAMO · CIG
-- **财务与跨域协作** · PPFC · COPO
+- **机会与产品** · [CIDM](category-investment-decision/SKILL.md) · [CIM](competitive-intelligence-monitoring/SKILL.md) · [PIPM](product-innovation-product-management/SKILL.md)
+- **供应与准入** · [SPPQ](supplier-procurement-production-quality-decision/SKILL.md) · [LTMA](legal-tax-intellectual-property-market-access-decision/SKILL.md) · [LIFD](logistics-inventory-fulfillment-decision/SKILL.md)
+- **营销与增长** · [MBCM](marketing-brand-campaign-management/SKILL.md) · [VLB](video-link-breakdown/SKILL.md) · [CAPM](creator-affiliate-partnership-management/SKILL.md) · [PLCO](platform-store-listing-conversion/SKILL.md) · [AAMO](advertising-analysis-measurement-optimization/SKILL.md) · [CIG](consumer-insights-customer-growth/SKILL.md)
+- **财务与跨域协作** · [PPFC](pricing-profit-finance-cashflow-decision/SKILL.md) · [COPO](cross-domain-operating-posture-orchestration/SKILL.md)
 
 | Skill | Runtime | 主要解决的问题 | 专业入口 |
 |---|---|---|---|
@@ -314,7 +316,7 @@ CrossBorder Decision Lab 面向跨境经营者、品牌团队、投资者与专�
 - 内容迁移聚焦可转移机制和测试逻辑，不复制受保护表达。
 ## 重点能力更新：OSL-v1
 CIDM 现包含受治理的 `OSL-v1` 机会信号层：以 clean-room 方式把外部研究启发归并为八类确定性候选信号，覆盖多源字段质量、五类组合剧本、有效供给/VOC、CIDM→PLCO Proof 交接、部分失败 DAG、R0–R4 恢复、独立 Oracle 和 13 项源码 mutation。该信号层只扩大候选池，不能直接改变七维评分、资本姿态或跨域主权；授权 20 例盲选回放、20 人非实现者理解测试和前向校准仍未完成，因此不构成生产成熟度声明。
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/signals.svg"><img src="guides/assets/mobile/rule.svg" alt="整理外部证据 · 记录对象、时间窗与来源 · 查找反证与替代解释 · 生成候选信号 · 8 类模型与独立 Oracle 双算 · 形成 12 类信号和 5 类剧本 · CIDM 审核 · 检查五道门槛与七维评分 · 红线或否决项直接阻断 · 决策卡与回放 · 进入、小测、观察或不进入 · 证据失效时冻结相关动作 · 重算后进入下一决策周期"></picture>
 ```mermaid
 flowchart LR
     RAW["外部研究原始证据"] --> ADP["Evidence Adapter<br/>归一 · 时效 · 来源 · 血缘"]

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="373" viewBox="0 0 324 373">
+<title>经营核算</title>
+<rect width="324" height="373" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">03   /   经营核算</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">合并经营记录</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">订单与结算、采购与库存</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">广告与客户队列</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">统一口径并核对来源</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">按账号、站点、SKU、币种</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">和经营日核对总额与成熟窗口</text>
+<path d="M19 155V229" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="235" r="5" fill="#ffd296"/>
+<text x="35" y="241" fill="#ffd296" font-size="18" font-weight="700">缺数或冲突</text>
+<text x="35" y="265" fill="#e0eef8" font-size="18" font-weight="400">补证或标记暂估，限制用途</text>
+<path d="M19 241V291" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="297" r="5" fill="#88e6d7"/>
+<text x="35" y="303" fill="#88e6d7" font-size="18" font-weight="700">核对通过后计算</text>
+<text x="35" y="327" fill="#e0eef8" font-size="18" font-weight="400">核算成本、净收入与费用</text>
+<text x="35" y="351" fill="#e0eef8" font-size="18" font-weight="400">复核贡献、现金谷底和失销</text>
+</g>
+</svg>

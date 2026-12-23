@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="445" viewBox="0 0 324 445">
+<title>Opportunity signals</title>
+<rect width="324" height="445" rx="13" fill="#102e47"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<text x="16" y="32" fill="#85e7d7" font-size="19" font-weight="700">05   /   Opportunity signals</text>
+<circle cx="19" cy="63" r="5" fill="#88e6d7"/>
+<text x="35" y="69" fill="#88e6d7" font-size="18" font-weight="700">Trace evidence</text>
+<text x="35" y="93" fill="#e0eef8" font-size="18" font-weight="400">Record source and timing.</text>
+<text x="35" y="117" fill="#e0eef8" font-size="18" font-weight="400">Test other explanations.</text>
+<path d="M19 69V143" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="149" r="5" fill="#88e6d7"/>
+<text x="35" y="155" fill="#88e6d7" font-size="18" font-weight="700">Build candidates</text>
+<text x="35" y="179" fill="#e0eef8" font-size="18" font-weight="400">Cross-check 8 model types.</text>
+<text x="35" y="203" fill="#e0eef8" font-size="18" font-weight="400">Group 12 signal types into</text>
+<text x="35" y="227" fill="#e0eef8" font-size="18" font-weight="400">5 playbooks.</text>
+<path d="M19 155V253" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="259" r="5" fill="#88e6d7"/>
+<text x="35" y="265" fill="#88e6d7" font-size="18" font-weight="700">CIDM review</text>
+<text x="35" y="289" fill="#e0eef8" font-size="18" font-weight="400">Apply 5 gates and 7 criteria.</text>
+<text x="35" y="313" fill="#e0eef8" font-size="18" font-weight="400">A veto overrides the score.</text>
+<path d="M19 265V339" stroke="#497289" stroke-width="2"/>
+<circle cx="19" cy="345" r="5" fill="#88e6d7"/>
+<text x="35" y="351" fill="#88e6d7" font-size="18" font-weight="700">Decision and replay</text>
+<text x="35" y="375" fill="#e0eef8" font-size="18" font-weight="400">Enter, test, watch or pass.</text>
+<text x="35" y="399" fill="#e0eef8" font-size="18" font-weight="400">Freeze affected actions if</text>
+<text x="35" y="423" fill="#e0eef8" font-size="18" font-weight="400">evidence expires. Reassess.</text>
+</g>
+</svg>

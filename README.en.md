@@ -1,4 +1,4 @@
-![CrossBorder Decision Lab · Decision support for cross-border commerce](guides/assets/decision-lab.en.svg)
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/cover.en.svg"><img src="guides/assets/decision-lab.en.svg" alt="CrossBorder Decision Lab · Decision support for cross-border commerce"></picture>
 
 [中文首页](README.md) · [Quick start](#how-to-use) · [BROOK](#brook-scenario) · [Architecture](#system-architecture) · [Skills](#professional-capabilities) · [Validation](#current-capabilities) · [Rules](RULES.md)
 
@@ -31,7 +31,7 @@ Under stress, base contribution falls to **−754.25 USD**. Half spend and organ
 ## System Architecture
 ### Professional capability architecture
 Solid arrows show primary handoffs. Dotted arrows show constraints and feedback. Creator samples consume inventory, which can limit ad scaling.
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/domains.en.svg"><img src="guides/assets/mobile/rule.svg" alt="COPO routes the question · Check rivals, customers, · cash and market access. · Investment and product · CIDM sets spending limits. · PIPM defines the product. · Supply and fulfillment · SPPQ checks capacity and · quality. LIFD checks stock. · Marketing and growth · Reserve samples before ads. · Recheck profit after refunds. · Shared checks · ERDG governs evidence. · ECAE checks causal claims. · LCCA checks local fit."></picture>
 ```mermaid
 flowchart LR
     U["Operating question · event · new evidence"] --> COPO["COPO<br/>Operating posture orchestration"]
@@ -79,7 +79,7 @@ flowchart LR
 The fourteen professional capabilities plus ECAE, LCCA, and ERDG are within the current controlled-pilot scope. Each professional capability retains decision sovereignty. ECAE governs causal and incremental claim eligibility; LCCA governs localization scope, dynamic-fact freshness, comparability, and transferability ceilings; COPO orchestrates owner-approved conclusions and dependency order. None may override professional conclusions, approve capital outside its authority, or write externally.
 ### Continuous operating decision loop
 G0 checks evidence. G2 joins product, supply, economics and access checks. G5 traces affected decisions. A blocking condition at any stage takes precedence over the remaining path.
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/cycle.en.svg"><img src="guides/assets/mobile/rule.svg" alt="G0  Check evidence · List gaps and limit analysis · if evidence is incomplete. · Set limits · Define budget and exit rules, · then product requirements. · G2  Joint review · Check supply, product, costs · and access. Pause affected · actions pending clearance. · Fulfillment and ads · Isolate affected lots. Recheck · stock and ad assumptions. · G5  Replay results · Revisit affected decisions. · Expand, hold, cut or exit."></picture>
 ```mermaid
 sequenceDiagram
     actor U as User/operating event
@@ -145,6 +145,7 @@ sequenceDiagram
 
 The sequence shows the cross-phase spine only. The five market capabilities retain separate sovereignty and exchange standard packets. The authoritative capability registry is [`governance/domain-architecture-registry.json`](governance/domain-architecture-registry.json). The whole system uses v2 handoffs and Decision Cycle; the old v1 runtime path is retired.
 ### Operating data and calculations
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/data.en.svg"><img src="guides/assets/mobile/rule.svg" alt="Collect records · Orders, payouts, purchases, · stock, ads and cohorts. · Align and verify · Match site, account, SKU, · currency and business day. · Check totals and timing. · Missing or conflicting data · Verify or restrict estimates. · Once verified · Calculate costs and revenue. · Review contribution, cash · trough and lost sales."></picture>
 ```mermaid
 flowchart LR
     A["Gather inputs"] --> K["Align records"] --> D["Check data"]
@@ -167,6 +168,7 @@ flowchart LR
 
 [Four-table reconciliation](guides/decision-validation.md) checks arithmetic. Lot, promotion, FX and attribution checks require [source ledgers](guides/stress-audit.md). Connectors define contracts only. Validate each real export version separately.
 ### Cross-domain constraints and scenarios
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/scenarios.en.svg"><img src="guides/assets/mobile/rule.svg" alt="Compare ad plans · Full, half or no paid ads. · Deduct samples and holds. · Check six constraints · Cash, stress margin, stock, · break-even volume, quality · and retention. · If a check fails · Log why, revise and rerun. · If checks pass · Compare gains and lost sales. · Hold scaling until cleared. · After clearance · Owner review is required. · No automatic action."></picture>
 ```mermaid
 flowchart LR
     A["Three ad plans"] --> B["Apply stock limits"] --> D["Check constraints"]
@@ -191,12 +193,12 @@ flowchart LR
 
 The BROOK regression binds results, gates and revision to each request. Replacing a domain result invalidates the old receipt. Temporary test keys exercise this check without providing independent approvals.
 ## Professional Capabilities
-Choose the primary Skill by the decision that must be made. Platform coverage, professional models, workflows, inputs, outputs, and failure boundaries live inside each Skill.
+Choose the primary Skill by the decision that must be made. Platform coverage, professional models, workflows, inputs, outputs, and failure boundaries are linked below. Tap a code or scroll wide tables sideways.
 
-- **Opportunity and product** · CIDM · CIM · PIPM
-- **Supply and access** · SPPQ · LTMA · LIFD
-- **Marketing and growth** · MBCM · VLB · CAPM · PLCO · AAMO · CIG
-- **Finance and coordination** · PPFC · COPO
+- **Opportunity and product** · [CIDM](category-investment-decision/SKILL.md) · [CIM](competitive-intelligence-monitoring/SKILL.md) · [PIPM](product-innovation-product-management/SKILL.md)
+- **Supply and access** · [SPPQ](supplier-procurement-production-quality-decision/SKILL.md) · [LTMA](legal-tax-intellectual-property-market-access-decision/SKILL.md) · [LIFD](logistics-inventory-fulfillment-decision/SKILL.md)
+- **Marketing and growth** · [MBCM](marketing-brand-campaign-management/SKILL.md) · [VLB](video-link-breakdown/SKILL.md) · [CAPM](creator-affiliate-partnership-management/SKILL.md) · [PLCO](platform-store-listing-conversion/SKILL.md) · [AAMO](advertising-analysis-measurement-optimization/SKILL.md) · [CIG](consumer-insights-customer-growth/SKILL.md)
+- **Finance and coordination** · [PPFC](pricing-profit-finance-cashflow-decision/SKILL.md) · [COPO](cross-domain-operating-posture-orchestration/SKILL.md)
 
 | Skill | Runtime | Decision owned | Entry |
 |---|---|---|---|
@@ -313,7 +315,7 @@ The system is not tied to a single foundation-model provider. Models can continu
 - Content transfer focuses on reusable mechanisms and test logic rather than copying protected expression.
 ## Featured Capability Update: OSL-v1
 CIDM includes the governed `OSL-v1` opportunity-signal layer. It clean-room reimplements external research ideas as eight deterministic candidate-signal families with multi-source field quality, five composition playbooks, effective-supply/VOC analysis, proof-bound CIDM-to-PLCO handoff, partial-failure DAG execution, R0–R4 recovery, an independent oracle, and 13 source mutations. The layer expands candidate coverage only; it cannot directly change the seven-dimension score, capital posture, or cross-domain sovereignty. The authorized 20-case blind replay, 20-person non-implementer comprehension test, and forward calibration remain open, so this is not a production-maturity claim.
-
+<picture><source media="(max-width: 760px)" srcset="guides/assets/mobile/signals.en.svg"><img src="guides/assets/mobile/rule.svg" alt="Trace evidence · Record source and timing. · Test other explanations. · Build candidates · Cross-check 8 model types. · Group 12 signal types into · 5 playbooks. · CIDM review · Apply 5 gates and 7 criteria. · A veto overrides the score. · Decision and replay · Enter, test, watch or pass. · Freeze affected actions if · evidence expires. Reassess."></picture>
 ```mermaid
 flowchart LR
     RAW["External research evidence"] --> ADP["Evidence Adapter<br/>normalization · freshness · source · lineage"]
