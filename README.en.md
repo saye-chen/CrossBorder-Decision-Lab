@@ -152,6 +152,9 @@ flowchart LR
     D -.Gaps or conflicts.-> H["Verify or limit use"]
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class D control
+    %% Reserve the right edge for GitHub diagram controls.
+    J ~~~ gutter["#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
+    style gutter fill:none,stroke:none
 ```
 
 <details><summary>Data sources, alignment and calculations</summary>
@@ -173,6 +176,9 @@ flowchart LR
     F -.Pending.-> G["Block scaling"]
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class D control
+    %% Reserve the right edge for GitHub diagram controls.
+    H ~~~ gutter["#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
+    style gutter fill:none,stroke:none
 ```
 
 <details><summary>Three spending plans, six constraints and approval rules</summary>

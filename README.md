@@ -152,6 +152,9 @@ flowchart LR
     D -.缺数或冲突.-> H["补证或限制暂估用途"]
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class D control
+    %% Reserve the right edge for GitHub diagram controls.
+    J ~~~ gutter["#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
+    style gutter fill:none,stroke:none
 ```
 
 <details><summary>数据来源、核算口径与计算方法</summary>
@@ -173,6 +176,9 @@ flowchart LR
     F -.待审.-> G["阻断放量并复核"]
     classDef control fill:#173954,stroke:#173954,color:#ffffff
     class D control
+    %% Reserve the right edge for GitHub diagram controls.
+    H ~~~ gutter["#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;#160;"]
+    style gutter fill:none,stroke:none
 ```
 
 <details><summary>三档投放方案、六项约束与放量条件</summary>
