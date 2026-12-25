@@ -67,7 +67,7 @@ def leaves(value):
 class Acceptance(unittest.TestCase):
     def test_role_assignments(self):
         rows = catalog()
-        self.assertEqual(len(rows), 186)
+        self.assertEqual(len(rows), 188)
         self.assertEqual(
             {r["common_task"] for r in rows.values() if r["common_task"]},
             {"ad-profit", "product-test", "replenishment"},

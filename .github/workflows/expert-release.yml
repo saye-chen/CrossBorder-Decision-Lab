@@ -45,7 +45,23 @@ jobs:
         run: |
           python3 category-investment-decision/scripts/test_models.py
           python3 category-investment-decision/scripts/test_decision_contract.py
+          python3 category-investment-decision/scripts/test_decision_rigor.py
+          python3 category-investment-decision/scripts/test_gate_b_blind_review.py
           python3 category-investment-decision/scripts/test_report_lineage.py
+          python3 category-investment-decision/scripts/test_compile_reading_plan.py
+          python3 category-investment-decision/scripts/test_scoring_symmetry.py
+          python3 category-investment-decision/scripts/test_evidence_adapter.py
+          python3 category-investment-decision/scripts/test_independent_opportunity_oracles.py
+          python3 category-investment-decision/scripts/test_opportunity_decision_pipeline.py
+          python3 category-investment-decision/scripts/test_opportunity_models.py
+          python3 category-investment-decision/scripts/test_opportunity_signals.py
+          python3 category-investment-decision/scripts/test_opportunity_source_mutations.py
+          python3 category-investment-decision/scripts/test_reality_recovery.py
+          python3 category-investment-decision/scripts/test_replay_and_comprehension_gates.py
+          python3 category-investment-decision/scripts/test_report_quality_gate_structure.py
+          python3 category-investment-decision/scripts/test_report_quality_gate.py
+          python3 category-investment-decision/tests/test_candidate_funnel.py
+          python3 category-investment-decision/tests/test_opportunity_signal_governance.py
           python3 video-link-breakdown/scripts/test_prepare_video_link.py
           python3 video-link-breakdown/scripts/test_vlb_frameworks.py
           python3 competitive-intelligence-monitoring/scripts/test_monitoring.py

@@ -451,7 +451,15 @@ class ExperimentEvaluationTests(unittest.TestCase):
 
 class CoreInvariantTests(unittest.TestCase):
     def test_core_model_unchanged(self):
-        text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        # Rules live in SKILL.md + the L0 kernel/manual (full text migrated verbatim).
+        text = "\n".join(
+            (SKILL_DIR / rel).read_text(encoding="utf-8")
+            for rel in (
+                "SKILL.md",
+                "references/kernel/decision-kernel.md",
+                "references/kernel/operating-manual.md",
+            )
+        )
         weights = "市场需求 20、竞争可进入性 20、利润空间 20、内容传播 10、供应链可控性 10、风险可控性 10、机会窗口 10"
         self.assertIn(weights, text)
         self.assertEqual(sum(f"### STEP{index}：" in text for index in range(1, 9)), 8)
