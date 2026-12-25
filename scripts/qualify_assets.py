@@ -17,8 +17,8 @@ ROLES = {
     "CIDM": {
         "analysis": "analyze_report_delta analyze_voc candidate_funnel comprehension_test_scorer evaluate_experiment opportunity_models opportunity_signal_engine opportunity_signals portfolio_break_even portfolio_selector profit_model reverse_funnel score_engine",
         "workflow": "opportunity_decision_pipeline reality_recovery reality_recovery_engine replay_sample_selector",
-        "support": "evidence_adapter workspace_manager",
-        "control": "independent_opportunity_oracles report_quality_gate",
+        "support": "compile_reading_plan evidence_adapter workspace_manager",
+        "control": "gate_b_blind_review independent_opportunity_oracles report_quality_gate",
     },
     "CIM": {
         "analysis": "compare_snapshots compute_competitive_metrics detect_changes evaluate_competitive_decision evaluate_learning_loop",

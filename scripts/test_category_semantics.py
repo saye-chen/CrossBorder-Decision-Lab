@@ -15,7 +15,15 @@ CIDM = ROOT / "category-investment-decision"
 class LifecyclePriorityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.skill = (CIDM / "SKILL.md").read_text(encoding="utf-8")
+        # Rules live in SKILL.md + the L0 kernel/manual (full text migrated verbatim).
+        cls.skill = "\n".join(
+            (CIDM / rel).read_text(encoding="utf-8")
+            for rel in (
+                "SKILL.md",
+                "references/kernel/decision-kernel.md",
+                "references/kernel/operating-manual.md",
+            )
+        )
         cls.scoring = (CIDM / "references" / "scoring-model.md").read_text(
             encoding="utf-8"
         )
